@@ -2,14 +2,11 @@
 
 from __future__ import annotations
 
-import csv
-import json
 import math
 import os
 import re
 from collections import Counter
 from dataclasses import asdict, dataclass, field
-from pathlib import Path
 
 import numpy as np
 import onnxruntime as ort
@@ -17,8 +14,9 @@ from fastembed import TextEmbedding
 from llama_index.core.schema import TextNode
 from qdrant_client import QdrantClient, models
 
-ROOT = Path(__file__).resolve().parent
-PARKS = json.loads((ROOT / "data/parks.json").read_text())
+from catalog import ROOT, read_parks, read_table
+
+PARKS = read_parks()
 MODEL = "BAAI/bge-small-en-v1.5"
 STOP = set(
     "i my me you your our we a an this that there the is are was be been do does did need want can could should would may must have has for in at with as from on of by or how which what where who when and to it take tell about any get some go visit park national state please allowed required".split()
@@ -41,11 +39,6 @@ NONLOCAL = re.compile(
 )
 
 
-def read_table(name):
-    with (ROOT / "data" / name).open(encoding="utf8") as f:
-        return list(csv.DictReader(f, delimiter="\t"))
-
-
 def tokens(text):
     terms = re.findall(r"[a-z]+|\d+(?:\.\d+)?", text.lower())
     return [
@@ -55,10 +48,10 @@ def tokens(text):
     ]
 
 
-def area_mentions(text):
+def area_mentions(text, parks=PARKS):
     return [
         park
-        for park, data in PARKS.items()
+        for park, data in parks.items()
         if any(
             re.search(r"\b" + re.escape(alias) + r"\b", text, re.IGNORECASE)
             for alias in data["aliases"]
@@ -66,9 +59,9 @@ def area_mentions(text):
     ]
 
 
-def subject(question, park):
+def subject(question, park, parks=PARKS):
     clean = question.lower()
-    for name in sorted(PARKS[park]["aliases"], key=len, reverse=True):
+    for name in sorted(parks[park]["aliases"], key=len, reverse=True):
         if name not in {
             "old rag",
             "skyline drive",
@@ -103,7 +96,7 @@ VISIT_WORDS = (
 )
 
 
-def visit_sections(query, park):
+def visit_sections(query, park, parks):
     words = set(re.findall(r"[a-z0-9]+", query.lower()))
     if words - VISIT_WORDS:
         return []
@@ -117,7 +110,7 @@ def visit_sections(query, park):
         labels.append("Parking")
     if words & POPULAR_WORDS and words & HIKE_WORDS:
         labels.extend(
-            label for label in PARKS[park]["visit"] if label.endswith("hikes")
+            label for label in parks[park]["visit"] if label.endswith("hikes")
         )
     return labels
 
@@ -135,7 +128,8 @@ class Answer:
 
 
 class TrailIndex:
-    def __init__(self, model_dir=None, *, sources=None, passages=None):
+    def __init__(self, model_dir=None, *, sources=None, passages=None, parks=None):
+        self.parks = read_parks() if parks is None else parks
         ort.disable_telemetry_events()
         if sources is None:
             sources = read_table("sources.tsv")
@@ -192,8 +186,9 @@ class TrailIndex:
         }
 
     def search(self, query, park, mode="hybrid"):
-        terms = set(tokens(subject(query, park)))
-        vec = next(self.encoder.query_embed(subject(query, park))).tolist()
+        query = subject(query, park, self.parks)
+        terms = set(tokens(query))
+        vec = next(self.encoder.query_embed(query)).tolist()
         scope = models.Filter(
             must=[
                 models.FieldCondition(key="park", match=models.MatchValue(value=park))
@@ -228,7 +223,7 @@ class TrailIndex:
 
     def answer(self, question, selected_park, mode="hybrid", writer=None):
         question = question.strip()
-        named = area_mentions(question)
+        named = area_mentions(question, self.parks)
         park = named[0] if len(named) == 1 else selected_park
         if not question or len(question) > 600 or len(named) > 1:
             return Answer(
@@ -243,7 +238,7 @@ class TrailIndex:
                 "If someone is hurt, lost or in immediate danger, call 911 and give your location. This guide cannot dispatch help.",
             )
         if NONLOCAL.search(question) or any(
-            not area_mentions(m.group())
+            not area_mentions(m.group(), self.parks)
             for m in re.finditer(
                 r"\b(?:[A-Z][a-z]+ ){1,4}(?:National|State) Park\b", question
             )
@@ -267,11 +262,11 @@ class TrailIndex:
                 park,
                 "I can’t verify that from the saved sources. Check the park’s current notices before making plans.",
             )
-        query = subject(question, park)
-        sections = visit_sections(query, park)
+        query = subject(question, park, self.parks)
+        sections = visit_sections(query, park, self.parks)
         if sections:
             ids = dict.fromkeys(
-                i for label in sections for i in PARKS[park]["visit"][label]
+                i for label in sections for i in self.parks[park]["visit"][label]
             )
             notes = [self.by_id[i] for i in ids if i in self.by_id]
             if notes:

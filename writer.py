@@ -10,7 +10,8 @@ import onnxruntime as ort
 from llama_cpp import Llama, LlamaGrammar
 from tokenizers import Tokenizer
 
-from engine import PARKS, Answer
+from catalog import read_parks
+from engine import Answer
 
 
 class LocalWriter:
@@ -76,7 +77,7 @@ class LocalWriter:
         with self.lock:
             chosen = self.complete(
                 system,
-                f"Park: {PARKS[park]['name']}\nPassages:\n{evidence}\nVisitor: {question}\nBest passage number:",
+                f"Park: {read_parks()[park]['name']}\nPassages:\n{evidence}\nVisitor: {question}\nBest passage number:",
                 3,
                 grammar,
             )

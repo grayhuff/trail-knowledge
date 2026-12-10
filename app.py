@@ -8,7 +8,7 @@ from pathlib import Path
 import requests
 import streamlit as st
 
-from engine import PARKS, ROOT, TrailIndex, read_table
+from catalog import ROOT, read_parks, read_table
 from scripts.setup_models import ensure_models
 
 st.set_page_config(
@@ -42,6 +42,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+PARKS = read_parks()
 PAGES = read_table("sources.tsv")
 PASSAGES = read_table("passages.tsv")
 SUGGESTIONS = {
@@ -75,12 +76,17 @@ SUGGESTIONS = {
 
 
 @st.cache_resource(show_spinner=False, max_entries=1)
-def get_index(sources, passages):
+def get_index(sources, passages, parks, engine_revision):
+    # Community Cloud can rerun this script while retaining imported modules.
+    # Reload the retrieval code when a new index is built for this release.
+    import engine
+
+    index_class = importlib.reload(engine).TrailIndex
     path = os.getenv("TRAIL_ENCODER_DIR")
     if not path:
         ensure_models()
         path = ROOT / "models/encoder"
-    return TrailIndex(model_dir=path, sources=sources, passages=passages)
+    return index_class(model_dir=path, sources=sources, passages=passages, parks=parks)
 
 
 @st.cache_resource
@@ -218,7 +224,9 @@ with ask:
     if question:
         with st.spinner("Checking trail sources…"):
             try:
-                engine = get_index(PAGES, PASSAGES)
+                index = get_index(
+                    PAGES, PASSAGES, PARKS, (ROOT / "engine.py").read_bytes()
+                )
             except (requests.RequestException, OSError, ValueError):
                 st.error(
                     "The search model could not load. Try again, or browse the Source library tab."
@@ -227,7 +235,7 @@ with ask:
             writer = (
                 get_writer(str(writer_path), str(verifier_dir)) if use_writer else None
             )
-            answer = engine.answer(question, park, writer=writer)
+            answer = index.answer(question, park, writer=writer)
         history.append((question, answer))
         st.rerun()
     if history and st.button("Clear this conversation"):
