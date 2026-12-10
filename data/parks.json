@@ -1,7 +1,96 @@
 {
-  "smokies": {"name":"Great Smoky Mountains","state":"North Carolina & Tennessee","authority":"National Park Service","aliases":["great smoky mountains","smoky mountains","the smokies","smokies","grsm"],"conditions":"https://www.nps.gov/grsm/planyourvisit/conditions.htm","nps":"grsm"},
-  "shenandoah": {"name":"Shenandoah","state":"Virginia","authority":"National Park Service","aliases":["shenandoah","old rag","skyline drive"],"conditions":"https://www.nps.gov/shen/planyourvisit/conditions.htm","nps":"shen"},
-  "linville": {"name":"Linville Gorge","state":"North Carolina","authority":"U.S. Forest Service","aliases":["linville gorge","linville"],"conditions":"https://www.fs.usda.gov/r08/northcarolina/alerts"},
-  "grandfather": {"name":"Grandfather Mountain","state":"North Carolina","authority":"NC State Parks","aliases":["grandfather mountain","grandfather","profile trail","nuwati"],"conditions":"https://www.ncparks.gov/state-parks/grandfather-mountain-state-park"},
-  "grayson": {"name":"Grayson Highlands","state":"Virginia","authority":"Virginia State Parks","aliases":["grayson highlands","grayson","massie gap"],"conditions":"https://www.dcr.virginia.gov/state-parks/grayson-highlands"}
+  "smokies": {
+    "name": "Great Smoky Mountains",
+    "state": "North Carolina & Tennessee",
+    "authority": "National Park Service",
+    "aliases": [
+      "great smoky mountains",
+      "smoky mountains",
+      "the smokies",
+      "smokies",
+      "grsm"
+    ],
+    "conditions": "https://www.nps.gov/grsm/planyourvisit/conditions.htm",
+    "nps": "grsm",
+    "photo": {
+      "file": "leconte.jpg",
+      "view": "Mount Le Conte",
+      "alt": "Blue ridges of Mount Le Conte beneath the clouds",
+      "credit": "National Park Service",
+      "source": "https://www.nps.gov/grsm/learn/nature/mountains.htm"
+    }
+  },
+  "shenandoah": {
+    "name": "Shenandoah",
+    "state": "Virginia",
+    "authority": "National Park Service",
+    "aliases": [
+      "shenandoah",
+      "old rag",
+      "skyline drive"
+    ],
+    "conditions": "https://www.nps.gov/shen/planyourvisit/conditions.htm",
+    "nps": "shen",
+    "photo": {
+      "file": "range-view.jpg",
+      "view": "Range View Overlook",
+      "alt": "Forested ridges fade into blue haze beneath scattered clouds",
+      "credit": "G. Edward Johnson",
+      "source": "https://commons.wikimedia.org/wiki/File:2006-08-13_12-17-03_Range_View_Overlook_looking_south_Shenandoah_National_Park_VA.jpg"
+    }
+  },
+  "linville": {
+    "name": "Linville Gorge",
+    "state": "North Carolina",
+    "authority": "U.S. Forest Service",
+    "aliases": [
+      "linville gorge",
+      "linville"
+    ],
+    "conditions": "https://www.fs.usda.gov/r08/northcarolina/alerts",
+    "photo": {
+      "file": "table-rock.jpg",
+      "view": "Table Rock from the Chimneys",
+      "alt": "The rocky summit of Table Rock rises above green forest in Linville Gorge",
+      "credit": "Omarcheeseboro",
+      "source": "https://commons.wikimedia.org/wiki/File:TableRockNC.JPG"
+    }
+  },
+  "grandfather": {
+    "name": "Grandfather Mountain",
+    "state": "North Carolina",
+    "authority": "NC State Parks",
+    "aliases": [
+      "grandfather mountain",
+      "grandfather",
+      "profile trail",
+      "nuwati"
+    ],
+    "conditions": "https://www.ncparks.gov/state-parks/grandfather-mountain-state-park",
+    "photo": {
+      "file": "grandfather-mountain.jpg",
+      "view": "Grandfather Mountain",
+      "alt": "The craggy ridgeline of Grandfather Mountain above wooded slopes",
+      "credit": "Ken Thomas",
+      "source": "https://commons.wikimedia.org/wiki/File:Grandfather_Mountain_Pano-27527.jpg"
+    }
+  },
+  "grayson": {
+    "name": "Grayson Highlands",
+    "state": "Virginia",
+    "authority": "Virginia State Parks",
+    "aliases": [
+      "grayson highlands",
+      "grayson",
+      "massie gap"
+    ],
+    "conditions": "https://www.dcr.virginia.gov/state-parks/grayson-highlands",
+    "photo": {
+      "file": "wilburn-ridge.jpg",
+      "view": "Wilburn Ridge",
+      "alt": "Evergreens and rock outcrops overlook layers of blue hills from Wilburn Ridge",
+      "credit": "Ken Thomas",
+      "source": "https://commons.wikimedia.org/wiki/File:Grayson_Highlands_State_Park-27527.jpg"
+    }
+  }
 }

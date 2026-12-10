@@ -29,12 +29,14 @@ st.markdown(
   padding:1.2rem 0 1.7rem;border-bottom:1px solid #cbd4c8}
 .trail-banner h1 {font:500 clamp(2.9rem,6vw,4.35rem)/.96 Georgia,serif;letter-spacing:-.055em;margin:.5rem 0 .8rem;padding:0;color:#203d31}
 .trail-banner p {font-size:1.04rem;line-height:1.55;max-width:30rem;margin:0;color:#405549}
-.trail-banner figure {margin:0}.trail-banner img {width:100%;height:8.3rem;object-fit:cover;border-radius:.35rem}
+.trail-banner figure {margin:0;min-width:0}
+.trail-banner img {display:block;width:100%;aspect-ratio:2.55;object-fit:cover;border-radius:.35rem}
 .trail-banner figcaption {font-size:.74rem;color:#526357;margin-top:.2rem}
+.trail-banner figcaption a {color:inherit}
 .area-heading {font:500 2.05rem/1.12 Georgia,serif;letter-spacing:-.035em;color:#203d31;margin:1rem 0 .3rem}
 .stButton button:focus-visible, .stMain a:focus-visible {outline:3px solid #285b49;outline-offset:3px}
 @media (max-width:700px){.trail-banner{grid-template-columns:minmax(0,1fr);gap:.7rem;padding:.3rem 0 1rem}
-.trail-banner figure{display:none}.stMainBlockContainer{padding-inline:1.1rem;padding-top:2.8rem}}
+.stMainBlockContainer{padding-inline:1.1rem;padding-top:2.8rem}}
 @media(prefers-reduced-motion:reduce){.stButton button:active{transform:none}}
 </style>""",
     unsafe_allow_html=True,
@@ -135,12 +137,13 @@ with st.sidebar:
                     "The NPS feed is unavailable. Use the official notices link above."
                 )
 
-photo = base64.b64encode((ROOT / "assets/leconte.jpg").read_bytes()).decode()
+photo = area["photo"]
+image_data = base64.b64encode((ROOT / "assets" / photo["file"]).read_bytes()).decode()
 st.markdown(
     f"""<div class="trail-banner"><div><h1>Trail Knowledge</h1>
 <p>Ask about permits, trail rules and backcountry safety in the southern Appalachians.</p></div>
-<figure><img src="data:image/jpeg;base64,{photo}" alt="Blue ridges of Mount Le Conte beneath the clouds">
-<figcaption>Mount Le Conte · National Park Service</figcaption></figure></div>""",
+<figure><img src="data:image/jpeg;base64,{image_data}" alt="{html.escape(photo['alt'])}">
+<figcaption>{html.escape(photo['view'])} · <a href="{html.escape(photo['source'])}" target="_blank" rel="noopener noreferrer">{html.escape(photo['credit'])}</a></figcaption></figure></div>""",
     unsafe_allow_html=True,
 )
 

@@ -86,4 +86,16 @@ See [results and failure analysis](docs/evaluation.md) for the vector-only compa
 
 The corpus is a dated selection of park guidance. Coverage varies by topic and area. Source citations identify the evidence used, but a source can still be irrelevant or an automatic entailment check can miss an error. The app does not forecast trail conditions or confirm reservations. It uses one passage per answer, so questions spanning multiple rules or parks are best asked separately.
 
-The banner photograph of Mount Le Conte comes from the [National Park Service mountains page](https://www.nps.gov/grsm/learn/nature/mountains.htm). [Development references](docs/skills.md) records the requested skill sources and how they informed the build.
+See the [development references](docs/skills.md) for the design and engineering guidance used in the build.
+
+## Park photography
+
+The four additions are cropped and resized for the banner. The Linville Gorge crop is distributed under the same CC BY-SA 3.0 license as the original.
+
+| Hiking area | View and photographer | Photo terms |
+| --- | --- | --- |
+| Great Smoky Mountains | [Mount Le Conte · National Park Service](https://www.nps.gov/grsm/learn/nature/mountains.htm) | [NPS image use](https://www.nps.gov/aboutus/disclaimer.htm) |
+| Shenandoah | [Range View Overlook · G. Edward Johnson](https://commons.wikimedia.org/wiki/File:2006-08-13_12-17-03_Range_View_Overlook_looking_south_Shenandoah_National_Park_VA.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Linville Gorge | [Table Rock from the Chimneys · Omarcheeseboro](https://commons.wikimedia.org/wiki/File:TableRockNC.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Grandfather Mountain | [View from Grandmother Mountain · Ken Thomas](https://commons.wikimedia.org/wiki/File:Grandfather_Mountain_Pano-27527.jpg) | Public domain |
+| Grayson Highlands | [Wilburn Ridge · Ken Thomas](https://commons.wikimedia.org/wiki/File:Grayson_Highlands_State_Park-27527.jpg) | Public domain |
