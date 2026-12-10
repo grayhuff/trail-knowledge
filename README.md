@@ -1,5 +1,7 @@
 # Trail Knowledge
 
+[Try the live app](https://trail-knowledge.streamlit.app/)
+
 A local Appalachian trail assistant that shows the source behind an answer. Ask about a permit, a park rule, wildlife guidance or a published trail detail. Open the citation to compare the indexed field note with an excerpt from the land manager. Questions that need current conditions link to official notices.
 
 The December 9, 2026 snapshot covers Great Smoky Mountains, Shenandoah, Linville Gorge, Grandfather Mountain and Grayson Highlands. It contains 39 reviewed passages from 22 separately identified public pages and PDFs. It runs on a CPU without an API key.
