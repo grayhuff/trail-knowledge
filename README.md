@@ -1,2 +1,87 @@
-# trail-knowledge
-A source-cited Appalachian hiking assistant for permits, park rules and backcountry safety.
+# Trail Knowledge
+
+A local Appalachian trail assistant that shows the source behind an answer. Ask about a permit, a park rule, wildlife guidance or a published trail detail. Open the citation to compare the indexed field note with an excerpt from the land manager. Questions that need current conditions link to official notices.
+
+The December 9, 2026 snapshot covers Great Smoky Mountains, Shenandoah, Linville Gorge, Grandfather Mountain and Grayson Highlands. It contains 39 reviewed passages from 22 separately identified public pages and PDFs. It runs on a CPU without an API key.
+
+[Watch the 26-second walkthrough](docs/demo.mp4)
+
+![A trail question answered with a link to the park’s pet guidance](docs/field-guide.webp)
+
+## Run on a Mac
+
+Unzip the project. With Python 3.11 or 3.12 installed, run this from the project folder in Terminal.
+
+```sh
+bash run.command
+```
+
+The launcher creates a virtual environment, installs the Python dependencies, verifies or downloads the encoder and starts Streamlit. On first launch you need internet access for packages and models. Subsequent queries run locally. The app prints its localhost address.
+
+## Run from Python
+
+These commands work with a Python 3.11 or 3.12 virtual environment on macOS or Linux. On Windows, activate the environment with `.venv\Scripts\activate` before running the same Python commands.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/setup_models.py
+python -m streamlit run app.py
+```
+
+The base version retrieves reviewed notes with BGE and BM25 and returns a directly cited answer. To enable the local generative model, run the following inside the same environment, then restart Streamlit. The sidebar exposes a switch for comparing answers. The writer dependency may require a C++ toolchain when a compatible wheel is unavailable.
+
+```sh
+python -m pip install -r requirements-writer.txt
+python scripts/setup_models.py --with-writer
+python -m streamlit run app.py
+```
+
+Model downloads are approximately 67 MB for the encoder alone or 655 MB total with Qwen and the entailment verifier. Each file is pinned by revision and SHA-256 in [the model manifest](data/models.json). An interrupted download can be retried. The project ZIP excludes weights.
+
+## Try it
+
+Select **Grayson Highlands** and ask “Can I sleep in my car in the backpacker lot?” Open **Inspect source passage** to see the publisher excerpt, editorial note, review date and source link. Then ask “Is the lot full today?” to see how the app handles information a snapshot cannot establish.
+
+To query the same engine from a terminal, run the following.
+
+```sh
+python ask.py grayson "Can I feed the wild ponies?"
+python ask.py shenandoah "Do I need a ticket for Old Rag in July?" --writer
+```
+
+## Data and retrieval
+
+[Architecture and tradeoffs](docs/architecture.md) describes the question routing, park filter, two retrieval paths, rank fusion and optional Qwen generation. Each park links to its official notices. For the two national parks, setting the optional `NPS_API_KEY` environment variable also enables a button for fetching NPS alerts. It displays a retrieval timestamp. An empty feed does not establish that every trail is open. The sidebar was tested against a simulated alert response. A live feed requires an NPS developer key.
+
+The [source manifest](data/sources.tsv) records park, publisher URL, review date and publisher date where available. The [passage table](data/passages.tsv) stores the searchable notes and short publisher excerpts. The visitor map for Linville Gorge is dated 2009 and is used only for its navigation guidance. The overnight permit entry comes from Recreation.gov.
+
+To prepare a new source, register its public official URL in the manifest. Install the audit dependencies and run the ingestion command with its source ID. HTML sections and PDF pages become reviewable candidate chunks. Check scope, dates and qualifiers against the original, then add approved notes with unique IDs to the passage table. Restart the app to rebuild both indexes. The audit reports changed excerpts for review.
+
+```sh
+python -m pip install -r requirements-audit.txt
+python scripts/ingest.py smokies-pets > candidate-passages.tsv
+python scripts/audit_sources.py
+```
+
+During this build the automated check matched every excerpt on the 21 pages it could fetch directly. Recreation.gov returned HTTP 403 to the script. The three Linville permit excerpts were checked against the public listing separately. A future audit may require the same manual step.
+
+## Evaluation
+
+Use the 12 development questions to tune the app. The other 37 cases include 25 questions with expected passages and 12 requiring a referral or abstention. Each run records passage IDs, expected facts, answers and individual misses.
+
+```sh
+python evaluate.py --split dev
+python evaluate.py --split test --save eval/local-results.json
+python evaluate.py --split test --writer models/qwen.gguf --save eval/local-writer-results.json
+python -m unittest discover -s tests -v
+```
+
+See [results and failure analysis](docs/evaluation.md) for the vector-only comparison, the original held-out results and the subsequent regression pass.
+
+## Limits
+
+The corpus is a dated selection of park guidance. Coverage varies by topic and area. Source citations identify the evidence used, but a source can still be irrelevant or an automatic entailment check can miss an error. The app does not forecast trail conditions or confirm reservations. It uses one passage per answer, so questions spanning multiple rules or parks are best asked separately.
+
+The banner photograph of Mount Le Conte comes from the [National Park Service mountains page](https://www.nps.gov/grsm/learn/nature/mountains.htm). [Development references](docs/skills.md) records the requested skill sources and how they informed the build.

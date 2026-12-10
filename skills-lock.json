@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "deslop": {
+      "commit": "317409ed175db476b48faf419dd5625b6c140201",
+      "computedHash": "104e1041830c5ad58da3805289a77dbba4eee7dd96d4547b3eaeecbd761618d8",
+      "skillPath": "cursor-team-kit/skills/deslop/SKILL.md",
+      "source": "cursor/plugins",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

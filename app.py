@@ -1,0 +1,240 @@
+import base64
+import html
+import importlib.util
+import os
+from datetime import UTC, datetime
+from pathlib import Path
+
+import requests
+import streamlit as st
+
+from engine import PARKS, ROOT, TrailIndex, read_table
+from scripts.setup_models import ensure_models
+
+st.set_page_config(
+    page_title="Trail Knowledge | Appalachian field guide",
+    page_icon="🌲",
+    layout="centered",
+)
+st.markdown(
+    """
+<style>
+.stMainBlockContainer {max-width:57rem;padding-top:2.1rem;padding-bottom:3rem}
+[data-testid="stSidebar"] {border-right:1px solid #cfd9ce}
+[data-testid="stSidebar"] h2 {font: 600 1.4rem Georgia,serif; color:#233d32}
+[data-testid="stSidebar"] a, .stMain a {text-underline-offset:.2em}
+.stButton button {text-align:start;min-height:2.8rem;border-radius:.5rem}
+.stButton button:active {transform:scale(.985)}
+.trail-banner {display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:1.7rem;
+  padding:1.2rem 0 1.7rem;border-bottom:1px solid #cbd4c8}
+.trail-banner h1 {font:500 clamp(2.9rem,6vw,4.35rem)/.96 Georgia,serif;letter-spacing:-.055em;margin:.5rem 0 .8rem;padding:0;color:#203d31}
+.trail-banner p {font-size:1.04rem;line-height:1.55;max-width:30rem;margin:0;color:#405549}
+.trail-banner figure {margin:0}.trail-banner img {width:100%;height:8.3rem;object-fit:cover;border-radius:.35rem}
+.trail-banner figcaption {font-size:.74rem;color:#526357;margin-top:.2rem}
+.area-heading {font:500 2.05rem/1.12 Georgia,serif;letter-spacing:-.035em;color:#203d31;margin:1rem 0 .3rem}
+.stButton button:focus-visible, .stMain a:focus-visible {outline:3px solid #285b49;outline-offset:3px}
+@media (max-width:700px){.trail-banner{grid-template-columns:minmax(0,1fr);gap:.7rem;padding:.3rem 0 1rem}
+.trail-banner figure{display:none}.stMainBlockContainer{padding-inline:1.1rem;padding-top:2.8rem}}
+@media(prefers-reduced-motion:reduce){.stButton button:active{transform:none}}
+</style>""",
+    unsafe_allow_html=True,
+)
+
+PAGES = read_table("sources.tsv")
+PASSAGES = read_table("passages.tsv")
+SUGGESTIONS = {
+    "smokies": [
+        "Which trails can I hike with my dog?",
+        "Where should I store food at a backcountry shelter?",
+    ],
+    "shenandoah": [
+        "Do I need a ticket for Old Rag in July?",
+        "Can I drink from trailside springs?",
+    ],
+    "linville": [
+        "Do I need a permit to camp on a Saturday in June?",
+        "Are the trails blazed inside the gorge?",
+    ],
+    "grandfather": [
+        "How long is the Daniel Boone Scout Trail?",
+        "Do I need to register after reserving a campsite?",
+    ],
+    "grayson": [
+        "Can I sleep in my car in the backpacker lot?",
+        "Can I feed the wild ponies?",
+    ],
+}
+
+
+@st.cache_resource(show_spinner=False)
+def get_index():
+    path = os.getenv("TRAIL_ENCODER_DIR")
+    if not path:
+        ensure_models()
+        path = ROOT / "models/encoder"
+    return TrailIndex(model_dir=path)
+
+
+@st.cache_resource
+def get_writer(path, verifier):
+    from writer import LocalWriter
+
+    return LocalWriter(path, verifier)
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def get_alerts(code):
+    r = requests.get(
+        "https://developer.nps.gov/api/v1/alerts",
+        params={"parkCode": code, "limit": 50},
+        headers={"X-Api-Key": os.environ["NPS_API_KEY"]},
+        timeout=12,
+    )
+    r.raise_for_status()
+    return datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC"), r.json()["data"]
+
+
+with st.sidebar:
+    st.header("Field guide")
+    park = st.selectbox("Hiking area", PARKS, format_func=lambda k: PARKS[k]["name"])
+    area = PARKS[park]
+    st.caption(area["state"])
+    st.link_button("Official park notices", area["conditions"])
+    writer_path = Path(os.getenv("TRAIL_WRITER_PATH", ROOT / "models/qwen.gguf"))
+    verifier_dir = Path(os.getenv("TRAIL_VERIFIER_DIR", ROOT / "models/verifier"))
+    has_writer = (
+        writer_path.is_file()
+        and (verifier_dir / "model_quantized.onnx").is_file()
+        and importlib.util.find_spec("llama_cpp")
+    )
+    use_writer = bool(has_writer) and st.toggle(
+        "Use local Qwen",
+        value=True,
+        help="Generate a short answer and check it against its source.",
+    )
+    st.divider()
+    st.write("**Source snapshot**")
+    st.caption(
+        f"{len(PAGES)} official pages across {len(PARKS)} areas. Reviewed December 9, 2026."
+    )
+    st.caption("Check official notices for closures, weather and water levels.")
+    if area.get("nps") and os.getenv("NPS_API_KEY"):
+        if st.button("Load NPS alerts"):
+            try:
+                when, alerts = get_alerts(area["nps"])
+                st.caption(f"Fetched {when}")
+                if not alerts:
+                    st.write(
+                        "The feed returned no alerts. Check official park notices for conditions."
+                    )
+                for alert in alerts:
+                    st.text(alert["title"])
+                    st.caption(alert.get("description", ""))
+            except (requests.RequestException, ValueError, KeyError):
+                st.warning(
+                    "The NPS feed is unavailable. Use the official notices link above."
+                )
+
+photo = base64.b64encode((ROOT / "assets/leconte.jpg").read_bytes()).decode()
+st.markdown(
+    f"""<div class="trail-banner"><div><h1>Trail Knowledge</h1>
+<p>Ask about permits, trail rules and backcountry safety in the southern Appalachians.</p></div>
+<figure><img src="data:image/jpeg;base64,{photo}" alt="Blue ridges of Mount Le Conte beneath the clouds">
+<figcaption>Mount Le Conte · National Park Service</figcaption></figure></div>""",
+    unsafe_allow_html=True,
+)
+
+ask, sources = st.tabs(["Ask the guide", "Source library"])
+history = st.session_state.setdefault("history", {}).setdefault(park, [])
+
+
+def show_turn(turn):
+    q, a = turn
+    with st.chat_message("user"):
+        st.text(q)
+    with st.chat_message("assistant"):
+        if a.message:
+            st.write(a.message)
+        if a.citations:
+            for i, c in enumerate(a.citations, 1):
+                if not a.message:
+                    st.write(c["passage"])
+                st.markdown(f"[{i} · {c['title']}]({c['url']})")
+                with st.expander("Inspect source passage"):
+                    st.write(f"**{c['heading']}**")
+                    st.caption("Publisher excerpt")
+                    st.write(f"“{c['excerpt']}”")
+                    st.caption("Indexed field note")
+                    st.write(c["passage"])
+                    st.caption(
+                        f"{PARKS[a.park]['name']} · Reviewed {c['reviewed']}"
+                        + (
+                            f" · Publisher date {c['published_or_updated']}"
+                            if c["published_or_updated"]
+                            else ""
+                        )
+                    )
+            st.caption(a.mode)
+        else:
+            st.markdown(
+                f"[{PARKS[a.park]['name']} · Official information]({PARKS[a.park]['conditions']})"
+            )
+
+
+with ask:
+    st.markdown(
+        f'<h2 class="area-heading">{html.escape(area["name"])}</h2>',
+        unsafe_allow_html=True,
+    )
+    suggestion = None
+    if not history:
+        st.caption("Start with a question or choose one below.")
+        columns = st.columns(2)
+        for j, label in enumerate(SUGGESTIONS[park]):
+            if columns[j].button(label, width="stretch"):
+                suggestion = label
+    for turn in history:
+        show_turn(turn)
+    with st.container():
+        typed = st.chat_input(
+            "Ask about this hiking area", max_chars=600, key=f"ask-{park}"
+        )
+    question = typed or suggestion
+    if question:
+        with st.spinner("Checking trail sources…"):
+            try:
+                engine = get_index()
+            except (requests.RequestException, OSError, ValueError):
+                st.error(
+                    "The search model could not load. Try again, or browse the Source library tab."
+                )
+                st.stop()
+            writer = (
+                get_writer(str(writer_path), str(verifier_dir)) if use_writer else None
+            )
+            answer = engine.answer(question, park, writer=writer)
+        history.append((question, answer))
+        st.rerun()
+    if history and st.button("Clear this conversation"):
+        history.clear()
+        st.rerun()
+
+with sources:
+    st.markdown('<h2 class="area-heading">Source library</h2>', unsafe_allow_html=True)
+    selection = [p for p in PAGES if p["park"] == park]
+    st.caption(f"{area['name']} · {len(selection)} official sources")
+    for p in selection:
+        with st.expander(p["title"]):
+            for c in PASSAGES:
+                if c["source"] == p["id"]:
+                    st.write(f"**{c['heading']}**")
+                    st.write(c["passage"])
+            st.markdown(f"[Read the official source]({p['url']})")
+            st.caption(
+                f"Reviewed {p['reviewed']}"
+                + (
+                    f" · Publisher date {p['published_or_updated']}"
+                    if p["published_or_updated"]
+                    else ""
+                )
+            )

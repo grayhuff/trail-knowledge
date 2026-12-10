@@ -1,0 +1,7 @@
+{
+  "smokies": {"name":"Great Smoky Mountains","state":"North Carolina & Tennessee","authority":"National Park Service","aliases":["great smoky mountains","smoky mountains","the smokies","smokies","grsm"],"conditions":"https://www.nps.gov/grsm/planyourvisit/conditions.htm","nps":"grsm"},
+  "shenandoah": {"name":"Shenandoah","state":"Virginia","authority":"National Park Service","aliases":["shenandoah","old rag","skyline drive"],"conditions":"https://www.nps.gov/shen/planyourvisit/conditions.htm","nps":"shen"},
+  "linville": {"name":"Linville Gorge","state":"North Carolina","authority":"U.S. Forest Service","aliases":["linville gorge","linville"],"conditions":"https://www.fs.usda.gov/r08/northcarolina/alerts"},
+  "grandfather": {"name":"Grandfather Mountain","state":"North Carolina","authority":"NC State Parks","aliases":["grandfather mountain","grandfather","profile trail","nuwati"],"conditions":"https://www.ncparks.gov/state-parks/grandfather-mountain-state-park"},
+  "grayson": {"name":"Grayson Highlands","state":"Virginia","authority":"Virginia State Parks","aliases":["grayson highlands","grayson","massie gap"],"conditions":"https://www.dcr.virginia.gov/state-parks/grayson-highlands"}
+}

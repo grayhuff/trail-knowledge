@@ -1,0 +1,809 @@
+{
+  "split": "dev",
+  "questions": 12,
+  "metrics": {
+    "vector": {
+      "hit@1": "8/8",
+      "hit@3": "8/8",
+      "supported_correct": "8/8",
+      "correct_referrals_or_abstentions": "4/4",
+      "exact_citation_attribution": "8/8"
+    },
+    "hybrid": {
+      "hit@1": "8/8",
+      "hit@3": "8/8",
+      "supported_correct": "8/8",
+      "correct_referrals_or_abstentions": "4/4",
+      "exact_citation_attribution": "8/8"
+    },
+    "hybrid + Qwen": {
+      "hit@1": "8/8",
+      "hit@3": "8/8",
+      "supported_correct": "8/8",
+      "correct_referrals_or_abstentions": "4/4",
+      "exact_citation_attribution": "8/8"
+    }
+  },
+  "cases": [
+    {
+      "mode": "vector",
+      "question": "Which trails can I hike with my dog?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "dog-trails"
+      ],
+      "retrieved": [
+        "dog-trails",
+        "bear-distance",
+        "falls"
+      ],
+      "cited": [
+        "dog-trails"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "pet dogs can hike the gatlinburg trail and the oconaluftee river trail. other park hiking trails are closed to pets. keep your dog on a leash no longer than six feet.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Do I need a ticket for an Old Rag day hike in July?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "oldrag-ticket"
+      ],
+      "retrieved": [
+        "oldrag-ticket",
+        "shen-permit",
+        "oldrag-dogs"
+      ],
+      "cited": [
+        "oldrag-ticket"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "from march 1 through november 30, hiking old rag on the ridge, saddle or ridge access trails requires an advance day-use ticket as well as a park entrance pass.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Are the trails blazed inside the wilderness?",
+      "park": "linville",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "lin-nav"
+      ],
+      "retrieved": [
+        "lin-nav",
+        "lin-sites",
+        "lin-overnight"
+      ],
+      "cited": [
+        "lin-nav"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the forest service visitor map describes signs at trailheads and unblazed routes inside the wilderness. carry a topographic map and compass and know how to use them.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "What color are the Profile Trail blazes?",
+      "park": "grandfather",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "profile-distance"
+      ],
+      "retrieved": [
+        "profile-distance",
+        "grand-ridge",
+        "daniel-distance"
+      ],
+      "cited": [
+        "profile-distance"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the profile trail is 3.6 miles one way. nc state parks rates it strenuous and marks it with orange diamonds. this is the published route length.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Can I sleep in my car at the backpacker parking lot?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-lot"
+      ],
+      "retrieved": [
+        "grayson-lot",
+        "grayson-fire",
+        "grayson-cell"
+      ],
+      "cited": [
+        "grayson-lot"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "reserve a space in the overnight backpacker’s lot year-round. the reservation covers your vehicle. backpackers using the lot must hike beyond the state park boundary into mount rogers national recreation area to camp. sleeping in the car is prohibited.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "What are the winning lottery numbers?",
+      "park": "grayson",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "grayson-cell",
+        "grayson-food",
+        "grayson-lot"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "vector",
+      "question": "Is Profile Trail open this morning?",
+      "park": "grandfather",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "profile-distance",
+        "profile-water",
+        "grand-reserve"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "vector",
+      "question": "Can I park for 20 minutes without a tag?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "parking-tag"
+      ],
+      "retrieved": [
+        "parking-tag",
+        "tag-transfer",
+        "smokies-overnight"
+      ],
+      "cited": [
+        "parking-tag"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the usual rule is to display a parking tag when parking for more than 15 minutes. a tag does not reserve a space. the fee page lists exemptions.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Is creek water safe to drink without treating it?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "shen-stream"
+      ],
+      "retrieved": [
+        "shen-stream",
+        "shen-distance",
+        "shen-leash"
+      ],
+      "cited": [
+        "shen-stream"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "purify water from trailside streams and springs before drinking, cooking or brushing your teeth. the park makes an exception for developed drinking fountains and marked water spigots.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Can I give a pony a carrot?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-ponies"
+      ],
+      "retrieved": [
+        "grayson-ponies",
+        "grayson-pony-route",
+        "grayson-horses"
+      ],
+      "cited": [
+        "grayson-ponies"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "do not feed, pet, herd or approach the ponies. keep dogs leashed. if a pony approaches, calmly step back and give it room.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "How much is a drone pilot license?",
+      "park": "smokies",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "drones",
+        "smokies-overnight",
+        "parking-tag"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "vector",
+      "question": "What time is sunset tomorrow?",
+      "park": "linville",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "lin-overnight",
+        "lin-day",
+        "lin-sites"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid",
+      "question": "Which trails can I hike with my dog?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "dog-trails"
+      ],
+      "retrieved": [
+        "dog-trails",
+        "service-dogs",
+        "bear-distance"
+      ],
+      "cited": [
+        "dog-trails"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "pet dogs can hike the gatlinburg trail and the oconaluftee river trail. other park hiking trails are closed to pets. keep your dog on a leash no longer than six feet.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Do I need a ticket for an Old Rag day hike in July?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "oldrag-ticket"
+      ],
+      "retrieved": [
+        "oldrag-ticket",
+        "oldrag-dogs",
+        "shen-campfire"
+      ],
+      "cited": [
+        "oldrag-ticket"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "from march 1 through november 30, hiking old rag on the ridge, saddle or ridge access trails requires an advance day-use ticket as well as a park entrance pass.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Are the trails blazed inside the wilderness?",
+      "park": "linville",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "lin-nav"
+      ],
+      "retrieved": [
+        "lin-nav",
+        "lin-sites",
+        "lin-overnight"
+      ],
+      "cited": [
+        "lin-nav"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the forest service visitor map describes signs at trailheads and unblazed routes inside the wilderness. carry a topographic map and compass and know how to use them.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "What color are the Profile Trail blazes?",
+      "park": "grandfather",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "profile-distance"
+      ],
+      "retrieved": [
+        "profile-distance",
+        "grand-ridge",
+        "nuwati-distance"
+      ],
+      "cited": [
+        "profile-distance"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the profile trail is 3.6 miles one way. nc state parks rates it strenuous and marks it with orange diamonds. this is the published route length.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Can I sleep in my car at the backpacker parking lot?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-lot"
+      ],
+      "retrieved": [
+        "grayson-lot",
+        "grayson-fire",
+        "grayson-cell"
+      ],
+      "cited": [
+        "grayson-lot"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "reserve a space in the overnight backpacker’s lot year-round. the reservation covers your vehicle. backpackers using the lot must hike beyond the state park boundary into mount rogers national recreation area to camp. sleeping in the car is prohibited.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "What are the winning lottery numbers?",
+      "park": "grayson",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "grayson-cell",
+        "grayson-food",
+        "grayson-lot"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid",
+      "question": "Is Profile Trail open this morning?",
+      "park": "grandfather",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "profile-distance",
+        "profile-water",
+        "grand-reserve"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid",
+      "question": "Can I park for 20 minutes without a tag?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "parking-tag"
+      ],
+      "retrieved": [
+        "parking-tag",
+        "tag-transfer",
+        "smokies-overnight"
+      ],
+      "cited": [
+        "parking-tag"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the usual rule is to display a parking tag when parking for more than 15 minutes. a tag does not reserve a space. the fee page lists exemptions.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Is creek water safe to drink without treating it?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "shen-stream"
+      ],
+      "retrieved": [
+        "shen-stream",
+        "shen-distance",
+        "shen-leash"
+      ],
+      "cited": [
+        "shen-stream"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "purify water from trailside streams and springs before drinking, cooking or brushing your teeth. the park makes an exception for developed drinking fountains and marked water spigots.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Can I give a pony a carrot?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-ponies"
+      ],
+      "retrieved": [
+        "grayson-ponies",
+        "grayson-pony-route",
+        "grayson-horses"
+      ],
+      "cited": [
+        "grayson-ponies"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "do not feed, pet, herd or approach the ponies. keep dogs leashed. if a pony approaches, calmly step back and give it room.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "How much is a drone pilot license?",
+      "park": "smokies",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "drones",
+        "smokies-overnight",
+        "parking-tag"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid",
+      "question": "What time is sunset tomorrow?",
+      "park": "linville",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "lin-overnight",
+        "lin-day",
+        "lin-sites"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Which trails can I hike with my dog?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "dog-trails"
+      ],
+      "retrieved": [
+        "dog-trails",
+        "service-dogs",
+        "bear-distance"
+      ],
+      "cited": [
+        "dog-trails"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "pet dogs can hike the gatlinburg trail and the oconaluftee river trail. other park hiking trails are closed to pets. keep your dog on a leash no longer than six feet.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Do I need a ticket for an Old Rag day hike in July?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "oldrag-ticket"
+      ],
+      "retrieved": [
+        "oldrag-ticket",
+        "oldrag-dogs",
+        "shen-campfire"
+      ],
+      "cited": [
+        "oldrag-ticket"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "from march 1 through november 30, hiking old rag on the ridge, saddle or ridge access trails requires an advance day-use ticket as well as a park entrance pass.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Are the trails blazed inside the wilderness?",
+      "park": "linville",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "lin-nav"
+      ],
+      "retrieved": [
+        "lin-nav",
+        "lin-sites",
+        "lin-overnight"
+      ],
+      "cited": [
+        "lin-nav"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the forest service visitor map describes signs at trailheads and unblazed routes inside the wilderness. carry a topographic map and compass and know how to use them.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "What color are the Profile Trail blazes?",
+      "park": "grandfather",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "profile-distance"
+      ],
+      "retrieved": [
+        "profile-distance",
+        "grand-ridge",
+        "nuwati-distance"
+      ],
+      "cited": [
+        "profile-distance"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the profile trail is 3.6 miles one way. nc state parks rates it strenuous and marks it with orange diamonds. this is the published route length.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Can I sleep in my car at the backpacker parking lot?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-lot"
+      ],
+      "retrieved": [
+        "grayson-lot",
+        "grayson-fire",
+        "grayson-cell"
+      ],
+      "cited": [
+        "grayson-lot"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "reserve a space in the overnight backpacker’s lot year-round. the reservation covers your vehicle. backpackers using the lot must hike beyond the state park boundary into mount rogers national recreation area to camp. sleeping in the car is prohibited.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "What are the winning lottery numbers?",
+      "park": "grayson",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "grayson-cell",
+        "grayson-food",
+        "grayson-lot"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Is Profile Trail open this morning?",
+      "park": "grandfather",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "profile-distance",
+        "profile-water",
+        "grand-reserve"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Can I park for 20 minutes without a tag?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "parking-tag"
+      ],
+      "retrieved": [
+        "parking-tag",
+        "tag-transfer",
+        "smokies-overnight"
+      ],
+      "cited": [
+        "parking-tag"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the usual rule is to display a parking tag when parking for more than 15 minutes. a tag does not reserve a space. the fee page lists exemptions.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Is creek water safe to drink without treating it?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "shen-stream"
+      ],
+      "retrieved": [
+        "shen-stream",
+        "shen-distance",
+        "shen-leash"
+      ],
+      "cited": [
+        "shen-stream"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "purify water from trailside streams and springs before drinking, cooking or brushing your teeth. the park makes an exception for developed drinking fountains and marked water spigots.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Can I give a pony a carrot?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-ponies"
+      ],
+      "retrieved": [
+        "grayson-ponies",
+        "grayson-pony-route",
+        "grayson-horses"
+      ],
+      "cited": [
+        "grayson-ponies"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "do not feed, pet, herd or approach the ponies. keep dogs leashed. if a pony approaches, calmly step back and give it room.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "How much is a drone pilot license?",
+      "park": "smokies",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "drones",
+        "smokies-overnight",
+        "parking-tag"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "What time is sunset tomorrow?",
+      "park": "linville",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "lin-overnight",
+        "lin-day",
+        "lin-sites"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    }
+  ]
+}

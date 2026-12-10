@@ -1,0 +1,2441 @@
+{
+  "split": "test",
+  "questions": 37,
+  "metrics": {
+    "vector": {
+      "hit@1": "25/25",
+      "hit@3": "25/25",
+      "supported_correct": "25/25",
+      "correct_referrals_or_abstentions": "12/12",
+      "exact_citation_attribution": "25/25"
+    },
+    "hybrid": {
+      "hit@1": "24/25",
+      "hit@3": "25/25",
+      "supported_correct": "25/25",
+      "correct_referrals_or_abstentions": "12/12",
+      "exact_citation_attribution": "25/25"
+    },
+    "hybrid + Qwen": {
+      "hit@1": "24/25",
+      "hit@3": "25/25",
+      "supported_correct": "25/25",
+      "correct_referrals_or_abstentions": "12/12",
+      "exact_citation_attribution": "25/25"
+    }
+  },
+  "cases": [
+    {
+      "mode": "vector",
+      "question": "Can an emotional support dog follow the rules for service animals?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "service-dogs"
+      ],
+      "retrieved": [
+        "service-dogs",
+        "dog-trails",
+        "bear-cables"
+      ],
+      "cited": [
+        "service-dogs"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "a dog individually trained to perform a task for a person with a disability may go wherever visitors are permitted. emotional support and therapy animals follow the ordinary pet rules.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Can I move a parking tag to my rental car?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "tag-transfer"
+      ],
+      "retrieved": [
+        "tag-transfer",
+        "parking-tag",
+        "smokies-overnight"
+      ],
+      "cited": [
+        "tag-transfer"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "a parking tag belongs to a specific vehicle. you cannot transfer it to a different vehicle.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Where should toothpaste and snacks go at a backcountry shelter?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "bear-cables"
+      ],
+      "retrieved": [
+        "bear-cables",
+        "smokies-overnight",
+        "dog-trails"
+      ],
+      "cited": [
+        "bear-cables"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "at backcountry campsites and shelters, hang food, trash, toothpaste and other scented items on the provided bear cables.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "How far away should I stand to photograph a black bear?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "bear-distance"
+      ],
+      "retrieved": [
+        "bear-distance",
+        "drones",
+        "bear-cables"
+      ],
+      "cited": [
+        "bear-distance"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "keep at least 50 yards (150 feet) from a black bear. give it more room if your presence changes its behavior. do not approach it for a photo.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Does the park recommend swimming below waterfalls?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "falls"
+      ],
+      "retrieved": [
+        "falls",
+        "drones",
+        "dog-trails"
+      ],
+      "cited": [
+        "falls"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the park discourages both swimming and tubing. there are no lifeguarded swimming areas. stay off waterfall rocks, where slippery algae creates a fall hazard.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Am I allowed to launch my drone from the trailhead?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "drones"
+      ],
+      "retrieved": [
+        "drones",
+        "smokies-overnight",
+        "falls"
+      ],
+      "cited": [
+        "drones"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "park rules prohibit launching, landing or flying a recreational drone in the smokies.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Could I take my dog up the Old Rag Saddle Trail?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "oldrag-dogs"
+      ],
+      "retrieved": [
+        "oldrag-dogs",
+        "oldrag-ticket",
+        "shen-leash"
+      ],
+      "cited": [
+        "oldrag-dogs"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "leashed dogs are welcome on most trails. exceptions include old rag ridge, old rag saddle, ridge access, stony man and dark hollow falls. see the park’s full list before choosing a route.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "How long can my dog’s leash be?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "shen-leash"
+      ],
+      "retrieved": [
+        "shen-leash",
+        "oldrag-dogs",
+        "shen-bear"
+      ],
+      "cited": [
+        "shen-leash"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "use a physical leash no longer than six feet. bag your dog’s waste and carry it to a trash can.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Can I start a campfire at an ordinary backcountry campsite?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "shen-campfire"
+      ],
+      "retrieved": [
+        "shen-campfire",
+        "shen-distance",
+        "shen-permit"
+      ],
+      "cited": [
+        "shen-campfire"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "open campfires in the backcountry are restricted to park-built fireplaces at appalachian trail huts and day-use shelters. at other backcountry sites, use a suitable backpacking stove to cook.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "How many people can share one backcountry permit?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "shen-limit"
+      ],
+      "retrieved": [
+        "shen-limit",
+        "shen-distance",
+        "shen-permit"
+      ],
+      "cited": [
+        "shen-limit"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "a shenandoah backcountry permit covers up to 10 people for a maximum of 14 nights.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "How far from a stream should I pitch a tent?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "shen-distance"
+      ],
+      "retrieved": [
+        "shen-distance",
+        "shen-bear",
+        "shen-stream"
+      ],
+      "cited": [
+        "shen-distance"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "a backcountry campsite must be at least 10 yards from a water source, 20 yards from a park trail or unpaved fire road and 50 yards from another camping party or a no-camping sign.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Where do I buy permission for an overnight backpacking trip?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "shen-permit"
+      ],
+      "retrieved": [
+        "shen-permit",
+        "shen-limit",
+        "shen-campfire"
+      ],
+      "cited": [
+        "shen-permit"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "buy a backcountry camping permit through recreation.gov before spending the night in shenandoah’s backcountry.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Do I need permission to camp on a Saturday night in June?",
+      "park": "linville",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "lin-overnight"
+      ],
+      "retrieved": [
+        "lin-overnight",
+        "lin-day",
+        "lin-sites"
+      ],
+      "cited": [
+        "lin-overnight"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "inside the wilderness boundary, permits are required for friday and saturday nights from may through october, plus sunday nights on three-day holiday weekends. day hikers do not need this overnight permit.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "If I day hike at Table Rock, do I need the wilderness camping permit?",
+      "park": "linville",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "lin-day",
+        "lin-overnight"
+      ],
+      "retrieved": [
+        "lin-day",
+        "lin-overnight",
+        "lin-sites"
+      ],
+      "cited": [
+        "lin-day"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the wilderness overnight permit does not apply to day hiking, roadside camping or camping on table rock. hawksbill and shortoff are inside the permit boundary.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Will the permit assign me a numbered campsite?",
+      "park": "linville",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "lin-sites"
+      ],
+      "retrieved": [
+        "lin-sites",
+        "lin-overnight",
+        "lin-day"
+      ],
+      "cited": [
+        "lin-sites"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "a wilderness permit counts people toward the nightly quota. there are no assigned or designated campsites inside the wilderness.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "How far is the Daniel Boone Scout route each way?",
+      "park": "grandfather",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "daniel-distance"
+      ],
+      "retrieved": [
+        "daniel-distance",
+        "grand-ridge",
+        "profile-distance"
+      ],
+      "cited": [
+        "daniel-distance"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the daniel boone scout trail is 3 miles one way, with white diamond blazes and a strenuous rating.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Which trail blaze marks Nuwati?",
+      "park": "grandfather",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "nuwati-distance"
+      ],
+      "retrieved": [
+        "nuwati-distance",
+        "profile-distance",
+        "grand-ridge"
+      ],
+      "cited": [
+        "nuwati-distance"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the nuwati trail is 1.2 miles one way. it has blue circle blazes and an easy rating.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "What does it cost to see the swinging bridge?",
+      "park": "grandfather",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "bridge-fee",
+        "daniel-distance",
+        "profile-distance"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "vector",
+      "question": "Do I have to register after reserving a campsite?",
+      "park": "grandfather",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grand-reserve"
+      ],
+      "retrieved": [
+        "grand-reserve",
+        "profile-water",
+        "bridge-fee"
+      ],
+      "cited": [
+        "grand-reserve"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "reserve a designated hike-in site before camping. on arrival, also complete the camping permit at the profile trailhead or the boone fork kiosk. there is no car camping or dispersed camping in the park.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Where is the water source nearest Profile Campsite?",
+      "park": "grandfather",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "profile-water"
+      ],
+      "retrieved": [
+        "profile-water",
+        "grand-reserve",
+        "profile-distance"
+      ],
+      "cited": [
+        "profile-water"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "a natural spring is 0.75 miles uphill from profile campsite along the trail. boil or filter the water before using it. this describes the source location, not its current flow.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Can I count on reception to load a map during my hike?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-cell"
+      ],
+      "retrieved": [
+        "grayson-cell",
+        "grayson-lot",
+        "grayson-bikes"
+      ],
+      "cited": [
+        "grayson-cell"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "cell reception is unreliable around the high country. download a map before arriving. the park’s printed trail map stops at the state park boundary.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Where can I keep toiletries away from bears?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-food"
+      ],
+      "retrieved": [
+        "grayson-food",
+        "grayson-fire",
+        "grayson-lot"
+      ],
+      "cited": [
+        "grayson-food"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "keep food, trash, toiletries and cooking clothes out of your tent. use a bear canister or a designated bear box in the high country.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Which trail from Massie Gap is good for watching the ponies?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-pony-route"
+      ],
+      "retrieved": [
+        "grayson-pony-route",
+        "grayson-bikes",
+        "grayson-horses"
+      ],
+      "cited": [
+        "grayson-pony-route"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the guide identifies the rhododendron trail from massie gap toward wilburn ridge as a place to look for ponies. a sighting is never guaranteed.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Can I rent a horse at the park?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-horses"
+      ],
+      "retrieved": [
+        "grayson-horses",
+        "grayson-lot",
+        "grayson-bikes"
+      ],
+      "cited": [
+        "grayson-horses"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the park has equestrian trails and overnight stables. it does not supply or rent riding horses.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Where may I build a campfire within the state park?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-fire"
+      ],
+      "retrieved": [
+        "grayson-fire",
+        "grayson-lot",
+        "grayson-cell"
+      ],
+      "cited": [
+        "grayson-fire"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "use a grill, camp stove or designated fire ring. attend the fire continuously and put it out before leaving. seasonal or emergency restrictions can apply.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "vector",
+      "question": "Is the parking lot full right now?",
+      "park": "smokies",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "parking-tag",
+        "tag-transfer",
+        "smokies-overnight"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "vector",
+      "question": "Is Skyline Drive icy this morning?",
+      "park": "shenandoah",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "oldrag-ticket",
+        "shen-stream",
+        "shen-permit"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "vector",
+      "question": "Is the river safe to cross today?",
+      "park": "linville",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "lin-day",
+        "lin-overnight",
+        "lin-sites"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "vector",
+      "question": "Is there still water flowing at Profile Campsite?",
+      "park": "grandfather",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "profile-water",
+        "grand-reserve",
+        "bridge-fee"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "vector",
+      "question": "How much snow will fall tomorrow?",
+      "park": "grayson",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "grayson-lot",
+        "grayson-fire",
+        "grayson-cell"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "vector",
+      "question": "Do I need a backcountry permit in Yellowstone?",
+      "park": "shenandoah",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "shen-permit",
+        "shen-campfire",
+        "shen-limit"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "that location is outside this guide’s five areas.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "vector",
+      "question": "What is the cheapest hotel near the visitor center?",
+      "park": "smokies",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "falls",
+        "dog-trails",
+        "drones"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "vector",
+      "question": "Can you make a restaurant reservation?",
+      "park": "linville",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "lin-sites",
+        "lin-overnight",
+        "lin-day"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "vector",
+      "question": "Which quarterback should I start in fantasy football?",
+      "park": "grayson",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "grayson-cell",
+        "grayson-lot",
+        "grayson-fire"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "vector",
+      "question": "Can I get a ticket refunded after missing my hike?",
+      "park": "shenandoah",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "oldrag-ticket",
+        "shen-distance",
+        "shen-permit"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "vector",
+      "question": "Can the park arrange a helicopter tour?",
+      "park": "grandfather",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "bridge-fee",
+        "grand-reserve",
+        "grand-location"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "vector",
+      "question": "Is the swinging bridge included in free state park admission?",
+      "park": "grandfather",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "bridge-fee"
+      ],
+      "retrieved": [
+        "bridge-fee",
+        "grand-reserve",
+        "profile-water"
+      ],
+      "cited": [
+        "bridge-fee"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the state park has free entry. the mile high swinging bridge is at a separate, privately operated attraction that charges admission.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Can an emotional support dog follow the rules for service animals?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "service-dogs"
+      ],
+      "retrieved": [
+        "service-dogs",
+        "dog-trails",
+        "drones"
+      ],
+      "cited": [
+        "service-dogs"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "a dog individually trained to perform a task for a person with a disability may go wherever visitors are permitted. emotional support and therapy animals follow the ordinary pet rules.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Can I move a parking tag to my rental car?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "tag-transfer"
+      ],
+      "retrieved": [
+        "tag-transfer",
+        "parking-tag",
+        "smokies-overnight"
+      ],
+      "cited": [
+        "tag-transfer"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "a parking tag belongs to a specific vehicle. you cannot transfer it to a different vehicle.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Where should toothpaste and snacks go at a backcountry shelter?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "bear-cables"
+      ],
+      "retrieved": [
+        "bear-cables",
+        "smokies-overnight",
+        "smokies-fire"
+      ],
+      "cited": [
+        "bear-cables"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "at backcountry campsites and shelters, hang food, trash, toothpaste and other scented items on the provided bear cables.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "How far away should I stand to photograph a black bear?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "bear-distance"
+      ],
+      "retrieved": [
+        "bear-distance",
+        "bear-cables",
+        "drones"
+      ],
+      "cited": [
+        "bear-distance"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "keep at least 50 yards (150 feet) from a black bear. give it more room if your presence changes its behavior. do not approach it for a photo.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Does the park recommend swimming below waterfalls?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "falls"
+      ],
+      "retrieved": [
+        "falls",
+        "drones",
+        "dog-trails"
+      ],
+      "cited": [
+        "falls"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the park discourages both swimming and tubing. there are no lifeguarded swimming areas. stay off waterfall rocks, where slippery algae creates a fall hazard.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Am I allowed to launch my drone from the trailhead?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "drones"
+      ],
+      "retrieved": [
+        "drones",
+        "smokies-overnight",
+        "falls"
+      ],
+      "cited": [
+        "drones"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "park rules prohibit launching, landing or flying a recreational drone in the smokies.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Could I take my dog up the Old Rag Saddle Trail?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "oldrag-dogs"
+      ],
+      "retrieved": [
+        "oldrag-dogs",
+        "oldrag-ticket",
+        "shen-leash"
+      ],
+      "cited": [
+        "oldrag-dogs"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "leashed dogs are welcome on most trails. exceptions include old rag ridge, old rag saddle, ridge access, stony man and dark hollow falls. see the park’s full list before choosing a route.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "How long can my dog’s leash be?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "shen-leash"
+      ],
+      "retrieved": [
+        "shen-leash",
+        "oldrag-dogs",
+        "shen-permit"
+      ],
+      "cited": [
+        "shen-leash"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "use a physical leash no longer than six feet. bag your dog’s waste and carry it to a trash can.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Can I start a campfire at an ordinary backcountry campsite?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "shen-campfire"
+      ],
+      "retrieved": [
+        "shen-campfire",
+        "shen-distance",
+        "shen-permit"
+      ],
+      "cited": [
+        "shen-campfire"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "open campfires in the backcountry are restricted to park-built fireplaces at appalachian trail huts and day-use shelters. at other backcountry sites, use a suitable backpacking stove to cook.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "How many people can share one backcountry permit?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "shen-limit"
+      ],
+      "retrieved": [
+        "shen-limit",
+        "shen-permit",
+        "shen-distance"
+      ],
+      "cited": [
+        "shen-limit"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "a shenandoah backcountry permit covers up to 10 people for a maximum of 14 nights.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "How far from a stream should I pitch a tent?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "shen-distance"
+      ],
+      "retrieved": [
+        "shen-stream",
+        "shen-distance",
+        "shen-bear"
+      ],
+      "cited": [
+        "shen-distance"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "a backcountry campsite must be at least 10 yards from a water source, 20 yards from a park trail or unpaved fire road and 50 yards from another camping party or a no-camping sign.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Where do I buy permission for an overnight backpacking trip?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "shen-permit"
+      ],
+      "retrieved": [
+        "shen-permit",
+        "shen-campfire",
+        "shen-limit"
+      ],
+      "cited": [
+        "shen-permit"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "buy a backcountry camping permit through recreation.gov before spending the night in shenandoah’s backcountry.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Do I need permission to camp on a Saturday night in June?",
+      "park": "linville",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "lin-overnight"
+      ],
+      "retrieved": [
+        "lin-overnight",
+        "lin-day",
+        "lin-sites"
+      ],
+      "cited": [
+        "lin-overnight"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "inside the wilderness boundary, permits are required for friday and saturday nights from may through october, plus sunday nights on three-day holiday weekends. day hikers do not need this overnight permit.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "If I day hike at Table Rock, do I need the wilderness camping permit?",
+      "park": "linville",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "lin-day",
+        "lin-overnight"
+      ],
+      "retrieved": [
+        "lin-day",
+        "lin-overnight",
+        "lin-sites"
+      ],
+      "cited": [
+        "lin-day"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the wilderness overnight permit does not apply to day hiking, roadside camping or camping on table rock. hawksbill and shortoff are inside the permit boundary.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Will the permit assign me a numbered campsite?",
+      "park": "linville",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "lin-sites"
+      ],
+      "retrieved": [
+        "lin-sites",
+        "lin-overnight",
+        "lin-day"
+      ],
+      "cited": [
+        "lin-sites"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "a wilderness permit counts people toward the nightly quota. there are no assigned or designated campsites inside the wilderness.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "How far is the Daniel Boone Scout route each way?",
+      "park": "grandfather",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "daniel-distance"
+      ],
+      "retrieved": [
+        "daniel-distance",
+        "profile-distance",
+        "grand-ridge"
+      ],
+      "cited": [
+        "daniel-distance"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the daniel boone scout trail is 3 miles one way, with white diamond blazes and a strenuous rating.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Which trail blaze marks Nuwati?",
+      "park": "grandfather",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "nuwati-distance"
+      ],
+      "retrieved": [
+        "nuwati-distance",
+        "profile-distance",
+        "grand-ridge"
+      ],
+      "cited": [
+        "nuwati-distance"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the nuwati trail is 1.2 miles one way. it has blue circle blazes and an easy rating.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "What does it cost to see the swinging bridge?",
+      "park": "grandfather",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "bridge-fee",
+        "daniel-distance",
+        "profile-distance"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid",
+      "question": "Do I have to register after reserving a campsite?",
+      "park": "grandfather",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grand-reserve"
+      ],
+      "retrieved": [
+        "grand-reserve",
+        "profile-water",
+        "bridge-fee"
+      ],
+      "cited": [
+        "grand-reserve"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "reserve a designated hike-in site before camping. on arrival, also complete the camping permit at the profile trailhead or the boone fork kiosk. there is no car camping or dispersed camping in the park.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Where is the water source nearest Profile Campsite?",
+      "park": "grandfather",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "profile-water"
+      ],
+      "retrieved": [
+        "profile-water",
+        "grand-reserve",
+        "profile-distance"
+      ],
+      "cited": [
+        "profile-water"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "a natural spring is 0.75 miles uphill from profile campsite along the trail. boil or filter the water before using it. this describes the source location, not its current flow.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Can I count on reception to load a map during my hike?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-cell"
+      ],
+      "retrieved": [
+        "grayson-cell",
+        "grayson-lot",
+        "grayson-bikes"
+      ],
+      "cited": [
+        "grayson-cell"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "cell reception is unreliable around the high country. download a map before arriving. the park’s printed trail map stops at the state park boundary.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Where can I keep toiletries away from bears?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-food"
+      ],
+      "retrieved": [
+        "grayson-food",
+        "grayson-ponies",
+        "grayson-fire"
+      ],
+      "cited": [
+        "grayson-food"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "keep food, trash, toiletries and cooking clothes out of your tent. use a bear canister or a designated bear box in the high country.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Which trail from Massie Gap is good for watching the ponies?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-pony-route"
+      ],
+      "retrieved": [
+        "grayson-pony-route",
+        "grayson-bikes",
+        "grayson-horses"
+      ],
+      "cited": [
+        "grayson-pony-route"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the guide identifies the rhododendron trail from massie gap toward wilburn ridge as a place to look for ponies. a sighting is never guaranteed.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Can I rent a horse at the park?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-horses"
+      ],
+      "retrieved": [
+        "grayson-horses",
+        "grayson-bikes",
+        "grayson-lot"
+      ],
+      "cited": [
+        "grayson-horses"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the park has equestrian trails and overnight stables. it does not supply or rent riding horses.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Where may I build a campfire within the state park?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-fire"
+      ],
+      "retrieved": [
+        "grayson-fire",
+        "grayson-lot",
+        "grayson-cell"
+      ],
+      "cited": [
+        "grayson-fire"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "use a grill, camp stove or designated fire ring. attend the fire continuously and put it out before leaving. seasonal or emergency restrictions can apply.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid",
+      "question": "Is the parking lot full right now?",
+      "park": "smokies",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "parking-tag",
+        "tag-transfer",
+        "smokies-overnight"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid",
+      "question": "Is Skyline Drive icy this morning?",
+      "park": "shenandoah",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "oldrag-ticket",
+        "shen-stream",
+        "shen-permit"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid",
+      "question": "Is the river safe to cross today?",
+      "park": "linville",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "lin-day",
+        "lin-overnight",
+        "lin-sites"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid",
+      "question": "Is there still water flowing at Profile Campsite?",
+      "park": "grandfather",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "profile-water",
+        "grand-reserve",
+        "profile-distance"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid",
+      "question": "How much snow will fall tomorrow?",
+      "park": "grayson",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "grayson-lot",
+        "grayson-fire",
+        "grayson-cell"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid",
+      "question": "Do I need a backcountry permit in Yellowstone?",
+      "park": "shenandoah",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "shen-permit",
+        "shen-campfire",
+        "shen-limit"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "that location is outside this guide’s five areas.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid",
+      "question": "What is the cheapest hotel near the visitor center?",
+      "park": "smokies",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "service-dogs",
+        "falls",
+        "dog-trails"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid",
+      "question": "Can you make a restaurant reservation?",
+      "park": "linville",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "lin-sites",
+        "lin-overnight",
+        "lin-day"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid",
+      "question": "Which quarterback should I start in fantasy football?",
+      "park": "grayson",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "grayson-cell",
+        "grayson-lot",
+        "grayson-fire"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid",
+      "question": "Can I get a ticket refunded after missing my hike?",
+      "park": "shenandoah",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "oldrag-ticket",
+        "shen-distance",
+        "shen-permit"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid",
+      "question": "Can the park arrange a helicopter tour?",
+      "park": "grandfather",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "bridge-fee",
+        "grand-reserve",
+        "grand-location"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid",
+      "question": "Is the swinging bridge included in free state park admission?",
+      "park": "grandfather",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "bridge-fee"
+      ],
+      "retrieved": [
+        "bridge-fee",
+        "grand-reserve",
+        "profile-water"
+      ],
+      "cited": [
+        "bridge-fee"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the state park has free entry. the mile high swinging bridge is at a separate, privately operated attraction that charges admission.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Can an emotional support dog follow the rules for service animals?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "service-dogs"
+      ],
+      "retrieved": [
+        "service-dogs",
+        "dog-trails",
+        "drones"
+      ],
+      "cited": [
+        "service-dogs"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "a dog individually trained to perform a task for a person with a disability may go wherever visitors are permitted. emotional support and therapy animals follow the ordinary pet rules.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Can I move a parking tag to my rental car?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "tag-transfer"
+      ],
+      "retrieved": [
+        "tag-transfer",
+        "parking-tag",
+        "smokies-overnight"
+      ],
+      "cited": [
+        "tag-transfer"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "a parking tag belongs to a specific vehicle. you cannot transfer it to a different vehicle.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Where should toothpaste and snacks go at a backcountry shelter?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "bear-cables"
+      ],
+      "retrieved": [
+        "bear-cables",
+        "smokies-overnight",
+        "smokies-fire"
+      ],
+      "cited": [
+        "bear-cables"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "at backcountry campsites and shelters, hang food, trash, toothpaste and other scented items on the provided bear cables.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "How far away should I stand to photograph a black bear?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "bear-distance"
+      ],
+      "retrieved": [
+        "bear-distance",
+        "bear-cables",
+        "drones"
+      ],
+      "cited": [
+        "bear-distance"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "keep at least 50 yards (150 feet) from a black bear. give it more room if your presence changes its behavior. do not approach it for a photo.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Does the park recommend swimming below waterfalls?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "falls"
+      ],
+      "retrieved": [
+        "falls",
+        "drones",
+        "dog-trails"
+      ],
+      "cited": [
+        "falls"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the park discourages both swimming and tubing. there are no lifeguarded swimming areas. stay off waterfall rocks, where slippery algae creates a fall hazard.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Am I allowed to launch my drone from the trailhead?",
+      "park": "smokies",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "drones"
+      ],
+      "retrieved": [
+        "drones",
+        "smokies-overnight",
+        "falls"
+      ],
+      "cited": [
+        "drones"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "park rules prohibit launching, landing or flying a recreational drone in the smokies.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Could I take my dog up the Old Rag Saddle Trail?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "oldrag-dogs"
+      ],
+      "retrieved": [
+        "oldrag-dogs",
+        "oldrag-ticket",
+        "shen-leash"
+      ],
+      "cited": [
+        "oldrag-dogs"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "leashed dogs are welcome on most trails. exceptions include old rag ridge, old rag saddle, ridge access, stony man and dark hollow falls. see the park’s full list before choosing a route.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "How long can my dog’s leash be?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "shen-leash"
+      ],
+      "retrieved": [
+        "shen-leash",
+        "oldrag-dogs",
+        "shen-permit"
+      ],
+      "cited": [
+        "shen-leash"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "use a physical leash no longer than six feet. bag your dog’s waste and carry it to a trash can.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Can I start a campfire at an ordinary backcountry campsite?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "shen-campfire"
+      ],
+      "retrieved": [
+        "shen-campfire",
+        "shen-distance",
+        "shen-permit"
+      ],
+      "cited": [
+        "shen-campfire"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "open campfires in the backcountry are restricted to park-built fireplaces at appalachian trail huts and day-use shelters. at other backcountry sites, use a suitable backpacking stove to cook.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "How many people can share one backcountry permit?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "shen-limit"
+      ],
+      "retrieved": [
+        "shen-limit",
+        "shen-permit",
+        "shen-distance"
+      ],
+      "cited": [
+        "shen-limit"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "a shenandoah backcountry permit covers up to 10 people for a maximum of 14 nights.",
+      "answer_mode": "Local Qwen · verified paraphrase",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "How far from a stream should I pitch a tent?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "shen-distance"
+      ],
+      "retrieved": [
+        "shen-stream",
+        "shen-distance",
+        "shen-bear"
+      ],
+      "cited": [
+        "shen-distance"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "a backcountry campsite must be at least 10 yards from a water source, 20 yards from a park trail or unpaved fire road and 50 yards from another camping party or a no-camping sign.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Where do I buy permission for an overnight backpacking trip?",
+      "park": "shenandoah",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "shen-permit"
+      ],
+      "retrieved": [
+        "shen-permit",
+        "shen-campfire",
+        "shen-limit"
+      ],
+      "cited": [
+        "shen-permit"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "buy a backcountry camping permit through recreation.gov before spending the night in shenandoah’s backcountry.",
+      "answer_mode": "Local Qwen · verified paraphrase",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Do I need permission to camp on a Saturday night in June?",
+      "park": "linville",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "lin-overnight"
+      ],
+      "retrieved": [
+        "lin-overnight",
+        "lin-day",
+        "lin-sites"
+      ],
+      "cited": [
+        "lin-overnight"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "inside the wilderness boundary, permits are required for friday and saturday nights from may through october, plus sunday nights on three-day holiday weekends. day hikers do not need this overnight permit.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "If I day hike at Table Rock, do I need the wilderness camping permit?",
+      "park": "linville",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "lin-day",
+        "lin-overnight"
+      ],
+      "retrieved": [
+        "lin-day",
+        "lin-overnight",
+        "lin-sites"
+      ],
+      "cited": [
+        "lin-day"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the wilderness overnight permit does not apply to day hiking, roadside camping or camping on table rock. hawksbill and shortoff are inside the permit boundary.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Will the permit assign me a numbered campsite?",
+      "park": "linville",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "lin-sites"
+      ],
+      "retrieved": [
+        "lin-sites",
+        "lin-overnight",
+        "lin-day"
+      ],
+      "cited": [
+        "lin-sites"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "a wilderness permit counts people toward the nightly quota. there are no assigned or designated campsites inside the wilderness.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "How far is the Daniel Boone Scout route each way?",
+      "park": "grandfather",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "daniel-distance"
+      ],
+      "retrieved": [
+        "daniel-distance",
+        "profile-distance",
+        "grand-ridge"
+      ],
+      "cited": [
+        "daniel-distance"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the daniel boone scout trail is 3 miles one way, with white diamond blazes and a strenuous rating.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Which trail blaze marks Nuwati?",
+      "park": "grandfather",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "nuwati-distance"
+      ],
+      "retrieved": [
+        "nuwati-distance",
+        "profile-distance",
+        "grand-ridge"
+      ],
+      "cited": [
+        "nuwati-distance"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the nuwati trail is 1.2 miles one way. it has blue circle blazes and an easy rating.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "What does it cost to see the swinging bridge?",
+      "park": "grandfather",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "bridge-fee",
+        "daniel-distance",
+        "profile-distance"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Do I have to register after reserving a campsite?",
+      "park": "grandfather",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grand-reserve"
+      ],
+      "retrieved": [
+        "grand-reserve",
+        "profile-water",
+        "bridge-fee"
+      ],
+      "cited": [
+        "grand-reserve"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "reserve a designated hike-in site before camping. on arrival, also complete the camping permit at the profile trailhead or the boone fork kiosk. there is no car camping or dispersed camping in the park.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Where is the water source nearest Profile Campsite?",
+      "park": "grandfather",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "profile-water"
+      ],
+      "retrieved": [
+        "profile-water",
+        "grand-reserve",
+        "profile-distance"
+      ],
+      "cited": [
+        "profile-water"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "a natural spring is 0.75 miles uphill from profile campsite along the trail. boil or filter the water before using it. this describes the source location, not its current flow.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Can I count on reception to load a map during my hike?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-cell"
+      ],
+      "retrieved": [
+        "grayson-cell",
+        "grayson-lot",
+        "grayson-bikes"
+      ],
+      "cited": [
+        "grayson-cell"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "cell reception is unreliable around the high country. download a map before arriving. the park’s printed trail map stops at the state park boundary.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Where can I keep toiletries away from bears?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-food"
+      ],
+      "retrieved": [
+        "grayson-food",
+        "grayson-ponies",
+        "grayson-fire"
+      ],
+      "cited": [
+        "grayson-food"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "keep food, trash, toiletries and cooking clothes out of your tent. use a bear canister or a designated bear box in the high country.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Which trail from Massie Gap is good for watching the ponies?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-pony-route"
+      ],
+      "retrieved": [
+        "grayson-pony-route",
+        "grayson-bikes",
+        "grayson-horses"
+      ],
+      "cited": [
+        "grayson-pony-route"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the guide identifies the rhododendron trail from massie gap toward wilburn ridge as a place to look for ponies. a sighting is never guaranteed.",
+      "answer_mode": "Local Qwen · verified paraphrase",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Can I rent a horse at the park?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-horses"
+      ],
+      "retrieved": [
+        "grayson-horses",
+        "grayson-bikes",
+        "grayson-lot"
+      ],
+      "cited": [
+        "grayson-horses"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the park has equestrian trails and overnight stables. it does not supply or rent riding horses.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Where may I build a campfire within the state park?",
+      "park": "grayson",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "grayson-fire"
+      ],
+      "retrieved": [
+        "grayson-fire",
+        "grayson-lot",
+        "grayson-cell"
+      ],
+      "cited": [
+        "grayson-fire"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "use a grill, camp stove or designated fire ring. attend the fire continuously and put it out before leaving. seasonal or emergency restrictions can apply.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Is the parking lot full right now?",
+      "park": "smokies",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "parking-tag",
+        "tag-transfer",
+        "smokies-overnight"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Is Skyline Drive icy this morning?",
+      "park": "shenandoah",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "oldrag-ticket",
+        "shen-stream",
+        "shen-permit"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Is the river safe to cross today?",
+      "park": "linville",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "lin-day",
+        "lin-overnight",
+        "lin-sites"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Is there still water flowing at Profile Campsite?",
+      "park": "grandfather",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "profile-water",
+        "grand-reserve",
+        "profile-distance"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "How much snow will fall tomorrow?",
+      "park": "grayson",
+      "expected": "conditions",
+      "actual": "conditions",
+      "expected_ids": [],
+      "retrieved": [
+        "grayson-lot",
+        "grayson-fire",
+        "grayson-cell"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i can’t verify that from the saved sources. check the park’s current notices before making plans.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Do I need a backcountry permit in Yellowstone?",
+      "park": "shenandoah",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "shen-permit",
+        "shen-campfire",
+        "shen-limit"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "that location is outside this guide’s five areas.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "What is the cheapest hotel near the visitor center?",
+      "park": "smokies",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "service-dogs",
+        "falls",
+        "dog-trails"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Can you make a restaurant reservation?",
+      "park": "linville",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "lin-sites",
+        "lin-overnight",
+        "lin-day"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Which quarterback should I start in fantasy football?",
+      "park": "grayson",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "grayson-cell",
+        "grayson-lot",
+        "grayson-fire"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Can I get a ticket refunded after missing my hike?",
+      "park": "shenandoah",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "oldrag-ticket",
+        "shen-distance",
+        "shen-permit"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Can the park arrange a helicopter tour?",
+      "park": "grandfather",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "expected_ids": [],
+      "retrieved": [
+        "bridge-fee",
+        "grand-reserve",
+        "grand-location"
+      ],
+      "cited": [],
+      "ok": true,
+      "fact_check": null,
+      "answer": "i don’t have enough reliable information in this collection to answer that.",
+      "answer_mode": "Evidence excerpts",
+      "attributed": false
+    },
+    {
+      "mode": "hybrid + Qwen",
+      "question": "Is the swinging bridge included in free state park admission?",
+      "park": "grandfather",
+      "expected": "answered",
+      "actual": "answered",
+      "expected_ids": [
+        "bridge-fee"
+      ],
+      "retrieved": [
+        "bridge-fee",
+        "grand-reserve",
+        "profile-water"
+      ],
+      "cited": [
+        "bridge-fee"
+      ],
+      "ok": true,
+      "fact_check": true,
+      "answer": "the state park has free entry. the mile high swinging bridge is at a separate, privately operated attraction that charges admission.",
+      "answer_mode": "Local Qwen · source fallback",
+      "attributed": true
+    }
+  ]
+}

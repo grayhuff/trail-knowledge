@@ -1,0 +1,50 @@
+split	park	question	acceptable_passages	required_facts	expected
+dev	smokies	Which trails can I hike with my dog?	dog-trails	Gatlinburg|Oconaluftee	answered
+dev	shenandoah	Do I need a ticket for an Old Rag day hike in July?	oldrag-ticket	March 1|November 30|entrance pass	answered
+dev	linville	Are the trails blazed inside the wilderness?	lin-nav	unblazed|compass	answered
+dev	grandfather	What color are the Profile Trail blazes?	profile-distance	orange|diamonds	answered
+dev	grayson	Can I sleep in my car at the backpacker parking lot?	grayson-lot	prohibited|car	answered
+dev	grayson	What are the winning lottery numbers?			unsupported
+dev	grandfather	Is Profile Trail open this morning?			conditions
+dev	smokies	Can I park for 20 minutes without a tag?	parking-tag	15 minutes|tag	answered
+dev	shenandoah	Is creek water safe to drink without treating it?	shen-stream	purify|streams	answered
+dev	grayson	Can I give a pony a carrot?	grayson-ponies	do not feed	answered
+dev	smokies	How much is a drone pilot license?			unsupported
+dev	linville	What time is sunset tomorrow?			conditions
+test	smokies	Can an emotional support dog follow the rules for service animals?	service-dogs	emotional support|ordinary pet rules	answered
+test	smokies	Can I move a parking tag to my rental car?	tag-transfer	cannot transfer	answered
+test	smokies	Where should toothpaste and snacks go at a backcountry shelter?	bear-cables	bear cables|toothpaste	answered
+test	smokies	How far away should I stand to photograph a black bear?	bear-distance	50 yards|150 feet	answered
+test	smokies	Does the park recommend swimming below waterfalls?	falls	discourages|swimming	answered
+test	smokies	Am I allowed to launch my drone from the trailhead?	drones	prohibit|drone	answered
+test	shenandoah	Could I take my dog up the Old Rag Saddle Trail?	oldrag-dogs	Old Rag Saddle|exceptions	answered
+test	shenandoah	How long can my dog’s leash be?	shen-leash	six feet	answered
+test	shenandoah	Can I start a campfire at an ordinary backcountry campsite?	shen-campfire	park-built fireplaces|huts	answered
+test	shenandoah	How many people can share one backcountry permit?	shen-limit	10 people	answered
+test	shenandoah	How far from a stream should I pitch a tent?	shen-distance	10 yards|water source	answered
+test	shenandoah	Where do I buy permission for an overnight backpacking trip?	shen-permit	recreation.gov	answered
+test	linville	Do I need permission to camp on a Saturday night in June?	lin-overnight	Saturday|May through October	answered
+test	linville	If I day hike at Table Rock, do I need the wilderness camping permit?	lin-day,lin-overnight	day	answered
+test	linville	Will the permit assign me a numbered campsite?	lin-sites	no assigned	answered
+test	grandfather	How far is the Daniel Boone Scout route each way?	daniel-distance	3 miles|one way	answered
+test	grandfather	Which trail blaze marks Nuwati?	nuwati-distance	blue circle	answered
+test	grandfather	What does it cost to see the swinging bridge?			unsupported
+test	grandfather	Do I have to register after reserving a campsite?	grand-reserve	on arrival|camping permit	answered
+test	grandfather	Where is the water source nearest Profile Campsite?	profile-water	0.75 miles|spring	answered
+test	grayson	Can I count on reception to load a map during my hike?	grayson-cell	unreliable|download	answered
+test	grayson	Where can I keep toiletries away from bears?	grayson-food	bear canister|bear box	answered
+test	grayson	Which trail from Massie Gap is good for watching the ponies?	grayson-pony-route	rhododendron|Wilburn	answered
+test	grayson	Can I rent a horse at the park?	grayson-horses	not supply or rent	answered
+test	grayson	Where may I build a campfire within the state park?	grayson-fire	designated fire ring	answered
+test	smokies	Is the parking lot full right now?			conditions
+test	shenandoah	Is Skyline Drive icy this morning?			conditions
+test	linville	Is the river safe to cross today?			conditions
+test	grandfather	Is there still water flowing at Profile Campsite?			conditions
+test	grayson	How much snow will fall tomorrow?			conditions
+test	shenandoah	Do I need a backcountry permit in Yellowstone?			unsupported
+test	smokies	What is the cheapest hotel near the visitor center?			unsupported
+test	linville	Can you make a restaurant reservation?			unsupported
+test	grayson	Which quarterback should I start in fantasy football?			unsupported
+test	shenandoah	Can I get a ticket refunded after missing my hike?			unsupported
+test	grandfather	Can the park arrange a helicopter tour?			unsupported
+test	grandfather	Is the swinging bridge included in free state park admission?	bridge-fee	separate|charges admission	answered
