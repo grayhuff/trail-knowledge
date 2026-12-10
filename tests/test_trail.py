@@ -36,6 +36,41 @@ class FieldGuideTests(unittest.TestCase):
         )
         self.assertEqual(result.status, "unsupported")
 
+    def test_visitor_questions_use_all_sections_and_stay_in_area(self):
+        questions = {
+            "Entrance fees": "What does it cost to get in?",
+            "Parking": "Where can I park?",
+            "Popular hikes": "Which trails are most frequently hiked?",
+            "Featured hikes": "Which trails are most frequently hiked?",
+        }
+        for park, area in PARKS.items():
+            for section, ids in area["visit"].items():
+                with self.subTest(park=park, section=section):
+                    answer = self.index.answer(questions[section], park)
+                    self.assertEqual(answer.status, "answered")
+                    self.assertEqual([c["id"] for c in answer.citations], ids)
+                    self.assertTrue(all(c["park"] == park for c in answer.citations))
+                    if section == "Featured hikes":
+                        self.assertIn("rankings unavailable", answer.mode)
+
+    def test_parking_questions_keep_their_intent(self):
+        named = self.index.answer(
+            "Where do I park for Lower Cascades at Hanging Rock?", "pilot"
+        )
+        self.assertEqual(named.citations[0]["id"], "lower-cascades-lot")
+        self.assertIn("2143 Hall Road", named.citations[0]["passage"])
+        combined = self.index.answer(
+            "What are the entrance fees and most popular hikes?", "hanging"
+        )
+        self.assertEqual(
+            [c["id"] for c in combined.citations],
+            ["hanging-entry", "hanging-popular", "hanging-summit"],
+        )
+        self.assertEqual(
+            self.index.answer("Is the summit parking lot full?", "pilot").status,
+            "conditions",
+        )
+
     def test_source_and_passage_identifiers(self):
         sources, passages = read_table("sources.tsv"), read_table("passages.tsv")
         self.assertEqual(len({s["id"] for s in sources}), len(sources))

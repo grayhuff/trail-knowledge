@@ -2,9 +2,9 @@
 
 [Try the live app](https://trail-knowledge.streamlit.app/)
 
-A local Appalachian trail assistant that shows the source behind an answer. Ask about a permit, a park rule, wildlife guidance or a published trail detail. Open the citation to compare the indexed field note with an excerpt from the land manager. Questions that need current conditions link to official notices.
+A local Appalachian trail assistant that shows the source behind an answer. Ask about a permit, a park rule, wildlife guidance or a published trail detail. Open the citation to compare the indexed field note with an excerpt from the publisher. Questions that need current conditions link to official notices.
 
-The December 9, 2026 snapshot covers Great Smoky Mountains, Shenandoah, Linville Gorge, Grandfather Mountain and Grayson Highlands. It contains 49 reviewed passages from 27 separately identified public pages and PDFs. It runs on a CPU without an API key.
+The December 10, 2026 snapshot includes 77 reviewed passages from 46 sources across eight areas. It covers Great Smoky Mountains, Shenandoah, Linville Gorge, Grandfather Mountain, Grayson Highlands, Mount Jefferson, Hanging Rock and Pilot Mountain. It runs on a CPU without an API key.
 
 [Watch the 26-second walkthrough](docs/demo.mp4)
 
@@ -44,6 +44,8 @@ Model downloads are approximately 67 MB for the encoder alone or 655 MB total wi
 
 ## Try it
 
+Select **Hanging Rock State Park** and open **Plan your visit** for entrance fees, trailhead parking and popular hikes. Try “Where do I park for Lower Cascades?” in the chat. Routes are labeled *featured* when the sources give no popularity rating.
+
 Select **Grayson Highlands** and ask “Can I sleep in my car in the backpacker lot?” Open **Inspect source passage** to see the publisher excerpt, editorial note, review date and source link. Then ask “Is the lot full today?” to see how the app handles information a snapshot cannot establish.
 
 To query the same engine from a terminal, run the following.
@@ -57,7 +59,7 @@ python ask.py shenandoah "Do I need a ticket for Old Rag in July?" --writer
 
 [Architecture and tradeoffs](docs/architecture.md) describes the question routing, park filter, two retrieval paths, rank fusion and optional Qwen generation. Each park links to its official notices. For the two national parks, setting the optional `NPS_API_KEY` environment variable also enables a button for fetching NPS alerts. It displays a retrieval timestamp. An empty feed does not establish that every trail is open. The sidebar was tested against a simulated alert response. A live feed requires an NPS developer key.
 
-The [source manifest](data/sources.tsv) records park, publisher URL, review date and publisher date where available. The [passage table](data/passages.tsv) stores the searchable notes and short publisher excerpts. The visitor map for Linville Gorge is dated 2009 and is used only for its navigation guidance. The overnight permit entry comes from Recreation.gov.
+The [source manifest](data/sources.tsv) records park, publisher URL, review date and publisher date where available. The [passage table](data/passages.tsv) stores the searchable notes and short publisher excerpts. The visitor map for Linville Gorge is dated 2009 and is used for trailhead directions and navigation guidance. The overnight permit entry comes from Recreation.gov.
 
 To prepare a new source, register its public official URL in the manifest. Install the audit dependencies and run the ingestion command with its source ID. HTML sections and PDF pages become reviewable candidate chunks. Check scope, dates and qualifiers against the original, then add approved notes with unique IDs to the passage table. The next question after a source or passage edit rebuilds the cached index from the updated tables. The audit reports changed excerpts for review.
 
@@ -85,13 +87,13 @@ See [results and failure analysis](docs/evaluation.md) for the vector-only compa
 
 ## Limits
 
-The corpus is a dated selection of park guidance. Coverage varies by topic and area. Source citations identify the evidence used, but a source can still be irrelevant or an automatic entailment check can miss an error. The app does not forecast trail conditions or confirm reservations. It uses one passage per answer, so questions spanning multiple rules or parks are best asked separately.
+The corpus is a dated selection of park guidance. Coverage varies by topic and area. Source citations identify the evidence used, but a source can still be irrelevant or an automatic entailment check can miss an error. The app does not forecast trail conditions or confirm reservations. General visitor questions can return several cited notes about one park. Ask about one area at a time.
 
 See the [development references](docs/skills.md) for the design and engineering guidance used in the build.
 
 ## Park photography
 
-The four additions are cropped and resized for the banner. The Linville Gorge crop is distributed under the same CC BY-SA 3.0 license as the original.
+The park photographs are cropped and resized for the banner. Each adapted photograph retains the terms shown below.
 
 | Hiking area | View and photographer | Photo terms |
 | --- | --- | --- |
@@ -100,3 +102,6 @@ The four additions are cropped and resized for the banner. The Linville Gorge cr
 | Linville Gorge | [Table Rock from the Chimneys · Omarcheeseboro](https://commons.wikimedia.org/wiki/File:TableRockNC.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Grandfather Mountain | [View from Grandmother Mountain · Ken Thomas](https://commons.wikimedia.org/wiki/File:Grandfather_Mountain_Pano-27527.jpg) | Public domain |
 | Grayson Highlands | [Wilburn Ridge · Ken Thomas](https://commons.wikimedia.org/wiki/File:Grayson_Highlands_State_Park-27527.jpg) | Public domain |
+| Mount Jefferson | [West Jefferson from Mount Jefferson · Ken Thomas](https://commons.wikimedia.org/wiki/File:Mount_Jefferson-27527-2.jpg) | Public domain |
+| Hanging Rock | [View from Hanging Rock · Myoder006](https://commons.wikimedia.org/wiki/File:View_from_Hanging_Rock.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Pilot Mountain | [Big Pinnacle · AnDrew McKenzie](https://commons.wikimedia.org/wiki/File:Big_Pinnacle_of_Pilot_Mountain.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |

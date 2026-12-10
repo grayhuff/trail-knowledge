@@ -80,6 +80,48 @@ def subject(question, park):
     return clean.strip(" ?,.") or question
 
 
+# Unrecognized words keep specific hikes, permits and other fees in search.
+FEE_WORDS = frozenset(
+    "admission entrance entry enter cost costs fee fees charge charges price prices pay free much".split()
+)
+LOT_WORDS = {"parking", "lot", "lots", "trailhead", "trailheads"}
+HIKE_WORDS = {"hikes", "hiking", "hike", "trail", "trails", "route", "routes"}
+POPULAR_WORDS = frozenset(
+    "popular frequently commonly busiest recommended recommend featured favorite top best famous most".split()
+)
+VISIT_WORDS = (
+    STOP
+    | FEE_WORDS
+    | LOT_WORDS
+    | HIKE_WORDS
+    | POPULAR_WORDS
+    | frozenset(
+        "money paid getting into driving car vehicle per person day use leave find place places "
+        "options popularity hiked visited people like here near first time visitor information "
+        "info main also plus standard typical usually look know s".split()
+    )
+)
+
+
+def visit_sections(query, park):
+    words = set(re.findall(r"[a-z0-9]+", query.lower()))
+    if words - VISIT_WORDS:
+        return []
+    labels = []
+    if words & FEE_WORDS:
+        labels.append("Entrance fees")
+    park_verb = "park" in words and (
+        "where" in words or "to park" in query or bool(words & {"car", "vehicle"})
+    )
+    if park_verb or words & LOT_WORDS:
+        labels.append("Parking")
+    if words & POPULAR_WORDS and words & HIKE_WORDS:
+        labels.extend(
+            label for label in PARKS[park]["visit"] if label.endswith("hikes")
+        )
+    return labels
+
+
 @dataclass
 class Answer:
     status: str
@@ -113,6 +155,7 @@ class TrailIndex:
                     metadata={"park": s["park"], "source": p["source"]},
                 )
             )
+        self.by_id = {row["id"]: row for row in self.rows}
         path = model_dir or os.getenv("TRAIL_ENCODER_DIR")
         if not path and (ROOT / "models/encoder").is_dir():
             path = str(ROOT / "models/encoder")
@@ -206,15 +249,38 @@ class TrailIndex:
             )
         ):
             return Answer(
-                "unsupported", park, "That location is outside this guide’s five areas."
+                "unsupported",
+                park,
+                "That location is outside the areas covered by this guide.",
             )
-        if LIVE.search(question) or CONDITIONS.search(question):
+        if (
+            LIVE.search(question)
+            or CONDITIONS.search(question)
+            or re.search(
+                r"^(?:is|are)\b.*\b(?:lots?|parking|spaces?)\b.*\bfull\b",
+                question,
+                re.I,
+            )
+        ):
             return Answer(
                 "conditions",
                 park,
                 "I can’t verify that from the saved sources. Check the park’s current notices before making plans.",
             )
         query = subject(question, park)
+        sections = visit_sections(query, park)
+        if sections:
+            ids = dict.fromkeys(
+                i for label in sections for i in PARKS[park]["visit"][label]
+            )
+            notes = [self.by_id[i] for i in ids if i in self.by_id]
+            if notes:
+                label = (
+                    "Featured hikes (trail-use rankings unavailable)"
+                    if "Featured hikes" in sections
+                    else "Visitor guide"
+                )
+                return Answer("answered", park, citations=notes, mode=label)
         terms = set(tokens(query))
         if not terms:
             return Answer(

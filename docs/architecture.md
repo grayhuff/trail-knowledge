@@ -4,8 +4,10 @@
 flowchart TD
   Q["Question and hiking area"] --> G{"Needs a live update?"}
   G -->|Yes| R["Official park notices"]
-  G -->|No| B["BM25 term search"]
-  G -->|No| V["BGE vectors in Qdrant"]
+  G -->|No| P{"General visitor question?"}
+  P -->|Yes| H["Cited park guide sections"]
+  P -->|No| B["BM25 term search"]
+  P -->|No| V["BGE vectors in Qdrant"]
   B --> F["Reciprocal rank fusion"]
   V --> F
   F --> E{"Relevant evidence?"}
@@ -18,9 +20,11 @@ flowchart TD
   C -->|Fail| D
 ```
 
+The Plan your visit tab and general visitor questions use the same park-specific passage IDs for fees, parking and hikes. Specific questions about a named trail or permit go through retrieval.
+
 The shipped corpus consists of reviewed notes with traceable publisher excerpts. Each note has a stable passage ID and a parent source. The index uses these same LlamaIndex nodes for sparse and dense retrieval. Park filtering applies on both retrieval paths before ranking. The dense path embeds the question using BGE-small-en-v1.5 and queries a local Qdrant collection by cosine similarity. BM25 uses k1 = 1.2 and b = 0.75. Equal-weight reciprocal rank fusion combines the two top-12 lists with k = 60.
 
-At this size, rebuilding the ephemeral Qdrant collection once per app process takes little time. Streamlit caches the index across reruns. Adding a Qdrant server, fine-tuning a model or maintaining a paid embedding service would add overhead for a five-area, 49-passage corpus. Run the evaluation before expanding coverage or changing the embedding model.
+At this size, rebuilding the ephemeral Qdrant collection once per app process takes little time. Streamlit caches the index across reruns. Adding a Qdrant server, fine-tuning a model or maintaining a paid embedding service would add overhead for this small corpus. Run the evaluation before expanding coverage or changing the embedding model.
 
 Passages are short enough to keep a rule and its exceptions together. The ingestion helper prepares longer web sections and PDF pages using a 384-word limit with 48 words of overlap. Short reviewed notes are indexed whole. A copied publisher excerpt is displayed separately from the editorial field note.
 

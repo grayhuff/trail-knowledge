@@ -61,6 +61,12 @@ SUGGESTIONS = {
         "How long is the Daniel Boone Scout Trail?",
         "Which peak is the highest on Grandfather Mountain?",
     ],
+    "jefferson": ["Where do I park?", "Which hikes are featured here?"],
+    "hanging": [
+        "What are the most popular trails?",
+        "Where do I park for Lower Cascades?",
+    ],
+    "pilot": ["Where do I park?", "How long is the Pilot Knob Trail?"],
     "grayson": [
         "Can I sleep in my car in the backpacker lot?",
         "Which is higher, Little Pinnacle or Big Pinnacle?",
@@ -116,8 +122,9 @@ with st.sidebar:
     )
     st.divider()
     st.write("**Source snapshot**")
+    latest_review = datetime.fromisoformat(max(page["reviewed"] for page in PAGES))
     st.caption(
-        f"{len(PAGES)} official pages across {len(PARKS)} areas. Reviewed December 9, 2026."
+        f"{len(PAGES)} sources across {len(PARKS)} areas. Latest review {latest_review:%B %d, %Y}."
     )
     st.caption("Check official notices for closures, weather and water levels.")
     if area.get("nps") and os.getenv("NPS_API_KEY"):
@@ -141,13 +148,13 @@ photo = area["photo"]
 image_data = base64.b64encode((ROOT / "assets" / photo["file"]).read_bytes()).decode()
 st.markdown(
     f"""<div class="trail-banner"><div><h1>Trail Knowledge</h1>
-<p>Ask about permits, trail rules and backcountry safety in the southern Appalachians.</p></div>
-<figure><img src="data:image/jpeg;base64,{image_data}" alt="{html.escape(photo['alt'])}">
-<figcaption>{html.escape(photo['view'])} · <a href="{html.escape(photo['source'])}" target="_blank" rel="noopener noreferrer">{html.escape(photo['credit'])}</a></figcaption></figure></div>""",
+<p>Find a hike, plan where to park, and check fees and trail rules in the southern Appalachians.</p></div>
+<figure><img src="data:image/jpeg;base64,{image_data}" alt="{html.escape(photo["alt"])}">
+<figcaption>{html.escape(photo["view"])} · <a href="{html.escape(photo["source"])}" target="_blank" rel="noopener noreferrer">{html.escape(photo["credit"])}</a></figcaption></figure></div>""",
     unsafe_allow_html=True,
 )
 
-ask, sources = st.tabs(["Ask the guide", "Source library"])
+ask, visit, sources = st.tabs(["Ask the guide", "Plan your visit", "Source library"])
 history = st.session_state.setdefault("history", {}).setdefault(park, [])
 
 
@@ -161,14 +168,14 @@ def show_turn(turn):
         if a.citations:
             for i, c in enumerate(a.citations, 1):
                 if not a.message:
-                    st.write(c["passage"])
+                    st.markdown(c["passage"].replace("$", r"\$"))
                 st.markdown(f"[{i} · {c['title']}]({c['url']})")
                 with st.expander("Inspect source passage"):
                     st.write(f"**{c['heading']}**")
                     st.caption("Publisher excerpt")
                     st.write(f"“{c['excerpt']}”")
                     st.caption("Indexed field note")
-                    st.write(c["passage"])
+                    st.markdown(c["passage"].replace("$", r"\$"))
                     st.caption(
                         f"{PARKS[a.park]['name']} · Reviewed {c['reviewed']}"
                         + (
@@ -227,16 +234,38 @@ with ask:
         history.clear()
         st.rerun()
 
+with visit:
+    st.markdown(
+        f'<h2 class="area-heading">{html.escape(area["name"])}</h2>',
+        unsafe_allow_html=True,
+    )
+    notes_by_id = {note["id"]: note for note in PASSAGES}
+    pages_by_id = {page["id"]: page for page in PAGES}
+    for label, ids in area["visit"].items():
+        st.subheader(label)
+        if label == "Featured hikes":
+            st.caption(
+                "The sources describe these routes without ranking them by traffic."
+            )
+        for note_id in ids:
+            note = notes_by_id.get(note_id)
+            if note:
+                page = pages_by_id[note["source"]]
+                st.markdown(note["passage"].replace("$", r"\$"))
+                st.caption(
+                    f"[{page['title']}]({page['url']}) · Reviewed {page['reviewed']}"
+                )
+
 with sources:
     st.markdown('<h2 class="area-heading">Source library</h2>', unsafe_allow_html=True)
     selection = [p for p in PAGES if p["park"] == park]
-    st.caption(f"{area['name']} · {len(selection)} official sources")
+    st.caption(f"{area['name']} · {len(selection)} sources")
     for p in selection:
         with st.expander(p["title"]):
             for c in PASSAGES:
                 if c["source"] == p["id"]:
                     st.write(f"**{c['heading']}**")
-                    st.write(c["passage"])
+                    st.markdown(c["passage"].replace("$", r"\$"))
             st.markdown(f"[Read the official source]({p['url']})")
             st.caption(
                 f"Reviewed {p['reviewed']}"

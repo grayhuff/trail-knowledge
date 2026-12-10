@@ -18,6 +18,18 @@
       "alt": "Blue ridges of Mount Le Conte beneath the clouds",
       "credit": "National Park Service",
       "source": "https://www.nps.gov/grsm/learn/nature/mountains.htm"
+    },
+    "visit": {
+      "Entrance fees": [
+        "smokies-entry"
+      ],
+      "Parking": [
+        "alum-parking",
+        "parking-tag"
+      ],
+      "Popular hikes": [
+        "alum-hike"
+      ]
     }
   },
   "shenandoah": {
@@ -37,6 +49,18 @@
       "alt": "Forested ridges fade into blue haze beneath scattered clouds",
       "credit": "G. Edward Johnson",
       "source": "https://commons.wikimedia.org/wiki/File:2006-08-13_12-17-03_Range_View_Overlook_looking_south_Shenandoah_National_Park_VA.jpg"
+    },
+    "visit": {
+      "Entrance fees": [
+        "shen-entry"
+      ],
+      "Parking": [
+        "rag-parking",
+        "dark-parking"
+      ],
+      "Popular hikes": [
+        "oldrag-popular"
+      ]
     }
   },
   "linville": {
@@ -54,6 +78,19 @@
       "alt": "The rocky summit of Table Rock rises above green forest in Linville Gorge",
       "credit": "Omarcheeseboro",
       "source": "https://commons.wikimedia.org/wiki/File:TableRockNC.JPG"
+    },
+    "visit": {
+      "Entrance fees": [
+        "lin-parkway-fee",
+        "lin-day"
+      ],
+      "Parking": [
+        "hawks-trailhead"
+      ],
+      "Popular hikes": [
+        "lin-popular",
+        "erwins-hike"
+      ]
     }
   },
   "grandfather": {
@@ -73,6 +110,17 @@
       "alt": "The craggy ridgeline of Grandfather Mountain above wooded slopes",
       "credit": "Ken Thomas",
       "source": "https://commons.wikimedia.org/wiki/File:Grandfather_Mountain_Pano-27527.jpg"
+    },
+    "visit": {
+      "Entrance fees": [
+        "bridge-fee"
+      ],
+      "Parking": [
+        "grand-parking"
+      ],
+      "Popular hikes": [
+        "grand-popular"
+      ]
     }
   },
   "grayson": {
@@ -91,6 +139,106 @@
       "alt": "Evergreens and rock outcrops overlook layers of blue hills from Wilburn Ridge",
       "credit": "Ken Thomas",
       "source": "https://commons.wikimedia.org/wiki/File:Grayson_Highlands_State_Park-27527.jpg"
+    },
+    "visit": {
+      "Entrance fees": [
+        "grayson-entry"
+      ],
+      "Parking": [
+        "grayson-day-parking"
+      ],
+      "Popular hikes": [
+        "massie-at",
+        "grayson-pony-route"
+      ]
+    }
+  },
+  "jefferson": {
+    "name": "Mount Jefferson State Natural Area",
+    "state": "North Carolina",
+    "authority": "NC State Parks",
+    "aliases": [
+      "mount jefferson state natural area",
+      "mount jefferson",
+      "mt jefferson",
+      "west jefferson"
+    ],
+    "conditions": "https://www.ncparks.gov/state-parks/mount-jefferson-state-natural-area",
+    "photo": {
+      "file": "jefferson.jpg",
+      "view": "West Jefferson from Mount Jefferson",
+      "alt": "Forested slopes frame West Jefferson and the mountains beyond",
+      "credit": "Ken Thomas",
+      "source": "https://commons.wikimedia.org/wiki/File:Mount_Jefferson-27527-2.jpg"
+    },
+    "visit": {
+      "Entrance fees": [
+        "jefferson-entry"
+      ],
+      "Parking": [
+        "jefferson-parking"
+      ],
+      "Featured hikes": [
+        "jefferson-hikes"
+      ]
+    }
+  },
+  "hanging": {
+    "name": "Hanging Rock State Park",
+    "state": "North Carolina",
+    "authority": "NC State Parks",
+    "aliases": [
+      "hanging rock state park",
+      "hanging rock"
+    ],
+    "conditions": "https://www.ncparks.gov/state-parks/hanging-rock-state-park",
+    "photo": {
+      "file": "hanging.jpg",
+      "view": "View from Hanging Rock",
+      "alt": "Forested Piedmont hills seen from the rocky summit of Hanging Rock",
+      "credit": "Myoder006",
+      "source": "https://commons.wikimedia.org/wiki/File:View_from_Hanging_Rock.jpg"
+    },
+    "visit": {
+      "Entrance fees": [
+        "hanging-entry"
+      ],
+      "Parking": [
+        "hanging-parking",
+        "lower-cascades-lot"
+      ],
+      "Popular hikes": [
+        "hanging-popular",
+        "hanging-summit"
+      ]
+    }
+  },
+  "pilot": {
+    "name": "Pilot Mountain State Park",
+    "state": "North Carolina",
+    "authority": "NC State Parks",
+    "aliases": [
+      "pilot mountain state park",
+      "pilot mountain"
+    ],
+    "conditions": "https://www.ncparks.gov/state-parks/pilot-mountain-state-park",
+    "photo": {
+      "file": "pilot.jpg",
+      "view": "Big Pinnacle",
+      "alt": "The wooded knob of Big Pinnacle rises above the surrounding forest",
+      "credit": "AnDrew McKenzie",
+      "source": "https://commons.wikimedia.org/wiki/File:Big_Pinnacle_of_Pilot_Mountain.jpg"
+    },
+    "visit": {
+      "Entrance fees": [
+        "pilot-entry"
+      ],
+      "Parking": [
+        "pilot-lots"
+      ],
+      "Featured hikes": [
+        "pilot-hikes"
+      ]
     }
   }
 }
