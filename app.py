@@ -68,13 +68,13 @@ SUGGESTIONS = {
 }
 
 
-@st.cache_resource(show_spinner=False)
-def get_index():
+@st.cache_resource(show_spinner=False, max_entries=1)
+def get_index(sources, passages):
     path = os.getenv("TRAIL_ENCODER_DIR")
     if not path:
         ensure_models()
         path = ROOT / "models/encoder"
-    return TrailIndex(model_dir=path)
+    return TrailIndex(model_dir=path, sources=sources, passages=passages)
 
 
 @st.cache_resource
@@ -211,7 +211,7 @@ with ask:
     if question:
         with st.spinner("Checking trail sources…"):
             try:
-                engine = get_index()
+                engine = get_index(PAGES, PASSAGES)
             except (requests.RequestException, OSError, ValueError):
                 st.error(
                     "The search model could not load. Try again, or browse the Source library tab."

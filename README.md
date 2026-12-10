@@ -59,7 +59,7 @@ python ask.py shenandoah "Do I need a ticket for Old Rag in July?" --writer
 
 The [source manifest](data/sources.tsv) records park, publisher URL, review date and publisher date where available. The [passage table](data/passages.tsv) stores the searchable notes and short publisher excerpts. The visitor map for Linville Gorge is dated 2009 and is used only for its navigation guidance. The overnight permit entry comes from Recreation.gov.
 
-To prepare a new source, register its public official URL in the manifest. Install the audit dependencies and run the ingestion command with its source ID. HTML sections and PDF pages become reviewable candidate chunks. Check scope, dates and qualifiers against the original, then add approved notes with unique IDs to the passage table. Restart the app to rebuild both indexes. The audit reports changed excerpts for review.
+To prepare a new source, register its public official URL in the manifest. Install the audit dependencies and run the ingestion command with its source ID. HTML sections and PDF pages become reviewable candidate chunks. Check scope, dates and qualifiers against the original, then add approved notes with unique IDs to the passage table. The next question after a source or passage edit rebuilds the cached index from the updated tables. The audit reports changed excerpts for review.
 
 ```sh
 python -m pip install -r requirements-audit.txt

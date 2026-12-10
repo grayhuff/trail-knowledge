@@ -93,13 +93,17 @@ class Answer:
 
 
 class TrailIndex:
-    def __init__(self, model_dir=None):
+    def __init__(self, model_dir=None, *, sources=None, passages=None):
         ort.disable_telemetry_events()
-        sources = {s["id"]: s for s in read_table("sources.tsv")}
+        if sources is None:
+            sources = read_table("sources.tsv")
+        if passages is None:
+            passages = read_table("passages.tsv")
+        sources_by_id = {s["id"]: s for s in sources}
         self.rows = []
         self.nodes = []
-        for p in read_table("passages.tsv"):
-            s = sources[p["source"]]
+        for p in passages:
+            s = sources_by_id[p["source"]]
             item = {**p, **{k: v for k, v in s.items() if k != "id"}}
             self.rows.append(item)
             self.nodes.append(

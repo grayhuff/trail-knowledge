@@ -37,4 +37,6 @@ The coverage split adds ten questions about the new sources and one asking wheth
 
 All 49 original questions still produced the expected final outcome in the public app's hybrid evidence mode. On the original test split, hybrid ranked the expected passage first on 23 of 25 answerable cases, down from 24. The campsite-registration passage moved to second place, and the evidence check still selected it. These results describe the labeled questions in this repository.
 
+The optional local Qwen writer cited the expected passage on all ten new questions. It passed nine literal fact checks. It correctly identified Little Pinnacle as higher and omitted the two elevations the benchmark also looks for.
+
 Run `python evaluate.py --split coverage` to reproduce the expansion check.
