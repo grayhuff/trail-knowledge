@@ -47,23 +47,23 @@ PASSAGES = read_table("passages.tsv")
 SUGGESTIONS = {
     "smokies": [
         "Which trails can I hike with my dog?",
-        "Where should I store food at a backcountry shelter?",
+        "How long does it take to drive the Cades Cove loop?",
     ],
     "shenandoah": [
         "Do I need a ticket for Old Rag in July?",
-        "Can I drink from trailside springs?",
+        "What do the trail blaze colors mean?",
     ],
     "linville": [
         "Do I need a permit to camp on a Saturday in June?",
-        "Are the trails blazed inside the gorge?",
+        "Can I swim at Linville Falls?",
     ],
     "grandfather": [
         "How long is the Daniel Boone Scout Trail?",
-        "Do I need to register after reserving a campsite?",
+        "Which peak is the highest on Grandfather Mountain?",
     ],
     "grayson": [
         "Can I sleep in my car in the backpacker lot?",
-        "Can I feed the wild ponies?",
+        "Which is higher, Little Pinnacle or Big Pinnacle?",
     ],
 }
 
@@ -182,6 +182,11 @@ def show_turn(turn):
             st.markdown(
                 f"[{PARKS[a.park]['name']} · Official information]({PARKS[a.park]['conditions']})"
             )
+            if a.status == "conditions" and a.park == "linville":
+                st.markdown(
+                    "[Linville Falls · NPS trail status map]"
+                    "(https://www.nps.gov/blri/planyourvisit/linville-falls-trails.htm)"
+                )
 
 
 with ask:

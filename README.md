@@ -4,7 +4,7 @@
 
 A local Appalachian trail assistant that shows the source behind an answer. Ask about a permit, a park rule, wildlife guidance or a published trail detail. Open the citation to compare the indexed field note with an excerpt from the land manager. Questions that need current conditions link to official notices.
 
-The December 9, 2026 snapshot covers Great Smoky Mountains, Shenandoah, Linville Gorge, Grandfather Mountain and Grayson Highlands. It contains 39 reviewed passages from 22 separately identified public pages and PDFs. It runs on a CPU without an API key.
+The December 9, 2026 snapshot covers Great Smoky Mountains, Shenandoah, Linville Gorge, Grandfather Mountain and Grayson Highlands. It contains 49 reviewed passages from 27 separately identified public pages and PDFs. It runs on a CPU without an API key.
 
 [Watch the 26-second walkthrough](docs/demo.mp4)
 
@@ -67,14 +67,15 @@ python scripts/ingest.py smokies-pets > candidate-passages.tsv
 python scripts/audit_sources.py
 ```
 
-During this build the automated check matched every excerpt on the 21 pages it could fetch directly. Recreation.gov returned HTTP 403 to the script. The three Linville permit excerpts were checked against the public listing separately. A future audit may require the same manual step.
+During the original 22-source build the automated check matched every excerpt on the 21 pages it could fetch directly. Recreation.gov returned HTTP 403 to the script. The three Linville permit excerpts were checked against the public listing separately. A future audit may require the same manual step.
 
 ## Evaluation
 
-Use the 12 development questions to tune the app. The other 37 cases include 25 questions with expected passages and 12 requiring a referral or abstention. Each run records passage IDs, expected facts, answers and individual misses.
+Use the 12 development questions to tune the app. The original 37 test cases include 25 questions with expected passages and 12 requiring a referral or abstention. The separate coverage split checks the five additional sources with ten answerable questions and one current-conditions question. Each run records passage IDs, expected facts, answers and individual misses.
 
 ```sh
 python evaluate.py --split dev
+python evaluate.py --split coverage
 python evaluate.py --split test --save eval/local-results.json
 python evaluate.py --split test --writer models/qwen.gguf --save eval/local-writer-results.json
 python -m unittest discover -s tests -v

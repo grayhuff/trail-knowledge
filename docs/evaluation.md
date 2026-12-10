@@ -1,6 +1,6 @@
 # Retrieval and answer evaluation
 
-The benchmark contains 49 hand-labeled questions across five hiking areas. Twelve were used during development. The initial comparison below used the other 37 cases. Of those, 25 have an expected passage and 12 require the assistant to abstain or refer the visitor to current notices.
+The original benchmark contains 49 hand-labeled questions across five hiking areas. Twelve were used during development. The initial comparison below used the other 37 cases. Of those, 25 have an expected passage and 12 require the assistant to abstain or refer the visitor to current notices.
 
 ## First pass on the held-out questions
 
@@ -30,3 +30,11 @@ Hit@1 and hit@3 use the accepted passage IDs for each answerable question. Answe
 Of 25 answers returned with the local writer enabled, 3 displayed a generated draft after number and bidirectional entailment checks. All three reproduced the wording of the selected note when compared case-insensitively. The other 22 displayed a reviewed field note. A resolvable citation confirms that its passage exists in the corpus. It does not establish that the answer is complete or that the source still reflects current conditions.
 
 [Release per-question results](../eval/release.json) · [Development results](../eval/development.json) · [Labeled questions and expected facts](../eval/questions.tsv)
+
+## Five-source expansion
+
+The coverage split adds ten questions about the new sources and one asking whether a Linville Falls overlook trail is open today. The original corpus produced seven abstentions and three unrelated citations on the ten answerable questions in hybrid mode. With the additional notes, both vector and hybrid search returned the expected facts and citations on all ten and referred the conditions question to official notices.
+
+All 49 original questions still produced the expected final outcome in the public app's hybrid evidence mode. On the original test split, hybrid ranked the expected passage first on 23 of 25 answerable cases, down from 24. The campsite-registration passage moved to second place, and the evidence check still selected it. These results describe the labeled questions in this repository.
+
+Run `python evaluate.py --split coverage` to reproduce the expansion check.

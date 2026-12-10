@@ -48,3 +48,14 @@ test	grayson	Which quarterback should I start in fantasy football?			unsupported
 test	shenandoah	Can I get a ticket refunded after missing my hike?			unsupported
 test	grandfather	Can the park arrange a helicopter tour?			unsupported
 test	grandfather	Is the swinging bridge included in free state park admission?	bridge-fee	separate|charges admission	answered
+coverage	smokies	How long should I allow to drive the Cades Cove loop?	cades-drive	11 miles|one-way|two to four hours	answered
+coverage	smokies	What historic buildings can I see along the Cades Cove road?	cades-history	churches|gristmill	answered
+coverage	shenandoah	What do the white, yellow and blue paint marks on trees mean?	shen-blazes	Appalachian Trail|horses|hiking	answered
+coverage	shenandoah	How do I read the metal band on a cement post at a trail junction?	shen-posts	distances|intersecting trails	answered
+coverage	linville	Which overlook on the Erwins View route gives the first view of the lower falls?	lin-chimney	Chimney View|0.7	answered
+coverage	linville	Can I swim or climb on the rocks at Linville Falls?	lin-falls-swim	swimming|prohibited	answered
+coverage	grandfather	Can I bring my dog to my campsite and inside park buildings?	grand-pets	campsites|buildings|six feet	answered
+coverage	grandfather	What is the highest peak on Grandfather Mountain and how high is it?	grand-summit	Calloway Peak|5,946	answered
+coverage	grayson	Is Little Pinnacle higher than Big Pinnacle?	grayson-summits	5,089|5,068	answered
+coverage	grayson	Which color blaze leads back to the visitor center on Twin Pinnacles?	grayson-return	red|visitor center	answered
+coverage	linville	Is the trail to Chimney View open today?			conditions
