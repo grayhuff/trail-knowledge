@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import hashlib
 import math
 import os
 import re
-from collections import Counter
+import tempfile
+from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, field
+from pathlib import Path
 
 import numpy as np
 import onnxruntime as ort
@@ -18,6 +21,7 @@ from catalog import ROOT, read_parks, read_table
 
 PARKS = read_parks()
 MODEL = "BAAI/bge-small-en-v1.5"
+EMBEDDING_CACHE = ROOT / "models/embeddings.npz"
 STOP = set(
     "i my me you your our we a an this that there the is are was be been do does did need want can could should would may must have has for in at with as from on of by or how which what where who when and to it take tell about any get some go visit park national state please allowed required".split()
 )
@@ -127,10 +131,75 @@ class Answer:
         return asdict(self)
 
 
+def load_encoder(model_dir=None):
+    ort.disable_telemetry_events()
+    path = model_dir or os.getenv("TRAIL_ENCODER_DIR")
+    if not path and (ROOT / "models/encoder").is_dir():
+        path = str(ROOT / "models/encoder")
+    return TextEmbedding(
+        model_name=MODEL,
+        threads=2,
+        cuda=False,
+        **({"specific_model_path": str(path)} if path else {}),
+    )
+
+
+def _write_cache(cache_path, cached):
+    part = None
+    try:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(
+            dir=cache_path.parent, suffix=".npz", delete=False
+        ) as f:
+            part = Path(f.name)
+            np.savez(
+                f,
+                keys=np.asarray(list(cached)),
+                vectors=np.stack(list(cached.values())),
+            )
+        os.replace(part, cache_path)
+    except OSError:
+        if part:
+            part.unlink(missing_ok=True)
+
+
+def _embed_passages(encoder, corpus, cache_path):
+    keys = [
+        hashlib.sha256(f"{MODEL}\0{text}".encode("utf8")).hexdigest()
+        for text in corpus
+    ]
+    cached = {}
+    if cache_path and cache_path.is_file():
+        try:
+            with np.load(cache_path) as data:
+                cached = dict(zip(data["keys"].tolist(), data["vectors"]))
+        except (OSError, ValueError, KeyError):
+            cached = {}
+    missing = {k: t for k, t in zip(keys, corpus) if k not in cached}
+    if not missing:
+        return [cached[key] for key in keys]
+    for key, vec in zip(missing, encoder.passage_embed(list(missing.values()))):
+        cached[key] = np.asarray(vec, dtype=np.float32)
+    if cache_path:
+        if len(cached) > max(len(corpus) * 4, 512):
+            active = set(keys)
+            cached = {k: v for k, v in cached.items() if k in active}
+        _write_cache(cache_path, cached)
+    return [cached[key] for key in keys]
+
+
 class TrailIndex:
-    def __init__(self, model_dir=None, *, sources=None, passages=None, parks=None):
+    def __init__(
+        self,
+        model_dir=None,
+        *,
+        sources=None,
+        passages=None,
+        parks=None,
+        encoder=None,
+        cache_path=EMBEDDING_CACHE,
+    ):
         self.parks = read_parks() if parks is None else parks
-        ort.disable_telemetry_events()
         if sources is None:
             sources = read_table("sources.tsv")
         if passages is None:
@@ -150,17 +219,11 @@ class TrailIndex:
                 )
             )
         self.by_id = {row["id"]: row for row in self.rows}
-        path = model_dir or os.getenv("TRAIL_ENCODER_DIR")
-        if not path and (ROOT / "models/encoder").is_dir():
-            path = str(ROOT / "models/encoder")
-        self.encoder = TextEmbedding(
-            model_name=MODEL,
-            threads=2,
-            cuda=False,
-            **({"specific_model_path": str(path)} if path else {}),
-        )
+        self.encoder = encoder if encoder is not None else load_encoder(model_dir)
         corpus = [n.text for n in self.nodes]
-        vectors = list(self.encoder.passage_embed(corpus))
+        vectors = _embed_passages(
+            self.encoder, corpus, Path(cache_path) if cache_path else None
+        )
         self.db = QdrantClient(":memory:")
         self.db.create_collection(
             "passages",
@@ -178,12 +241,19 @@ class TrailIndex:
             ],
         )
         self.bags = [Counter(tokens(text)) for text in corpus]
-        self.mean_length = np.mean([bag.total() for bag in self.bags])
+        self.mean_length = float(np.mean([bag.total() for bag in self.bags]))
         frequency = Counter(term for bag in self.bags for term in bag)
         self.idf = {
             term: math.log1p((len(corpus) - count + 0.5) / (count + 0.5))
             for term, count in frequency.items()
         }
+        self.park_postings = defaultdict(lambda: defaultdict(list))
+        for i, bag in enumerate(self.bags):
+            normalizer = 1.2 * (0.25 + 0.75 * bag.total() / self.mean_length)
+            postings = self.park_postings[self.rows[i]["park"]]
+            for term, count in bag.items():
+                weight = self.idf[term] * count * 2.2 / (count + normalizer)
+                postings[term].append((i, weight))
 
     def search(self, query, park, mode="hybrid"):
         query = subject(query, park, self.parks)
@@ -201,18 +271,11 @@ class TrailIndex:
         if mode == "vector":
             return [(i, dense[i]) for i in dense]
 
-        sparse = {}
-        for i, bag in enumerate(self.bags):
-            if self.rows[i]["park"] != park:
-                continue
-            normalizer = 1.2 * (0.25 + 0.75 * bag.total() / self.mean_length)
-            score = sum(
-                self.idf[t] * bag[t] * 2.2 / (bag[t] + normalizer)
-                for t in terms
-                if t in bag
-            )
-            if score > 0:
-                sparse[i] = score
+        sparse = Counter()
+        postings = self.park_postings.get(park, {})
+        for term in terms:
+            for i, weight in postings.get(term, ()):
+                sparse[i] += weight
         fused = Counter()
         for ranking in (list(dense), sorted(sparse, key=sparse.get, reverse=True)):
             for rank, i in enumerate(ranking[:12], 1):

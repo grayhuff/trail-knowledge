@@ -4,7 +4,7 @@
 
 A local Appalachian trail assistant that shows the source behind an answer. Ask about a permit, a park rule, wildlife guidance or a published trail detail. Open the citation to compare the indexed field note with an excerpt from the publisher. Questions that need current conditions link to official notices.
 
-The December 10, 2026 snapshot includes 77 reviewed passages from 46 sources across eight areas. It covers Great Smoky Mountains, Shenandoah, Linville Gorge, Grandfather Mountain, Grayson Highlands, Mount Jefferson, Hanging Rock and Pilot Mountain. It runs on a CPU without an API key.
+The December 14, 2026 snapshot includes 119 reviewed passages from 69 sources across eight areas. It covers Great Smoky Mountains, Shenandoah, Linville Gorge, Grandfather Mountain, Grayson Highlands, Mount Jefferson, Hanging Rock and Pilot Mountain. It runs on a CPU without an API key.
 
 [Watch the 26-second walkthrough](docs/demo.mp4)
 
@@ -78,6 +78,7 @@ Use the 12 development questions to tune the app. The original 37 test cases inc
 ```sh
 python evaluate.py --split dev
 python evaluate.py --split coverage
+python evaluate.py --split expansion
 python evaluate.py --split test --save eval/local-results.json
 python evaluate.py --split test --writer models/qwen.gguf --save eval/local-writer-results.json
 python -m unittest discover -s tests -v

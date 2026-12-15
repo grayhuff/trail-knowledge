@@ -1,4 +1,7 @@
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 from engine import PARKS, TrailIndex, read_table
 
@@ -79,6 +82,49 @@ class FieldGuideTests(unittest.TestCase):
         self.assertTrue(
             all(s["url"].startswith("https://") and s["park"] in PARKS for s in sources)
         )
+        self.assertTrue(
+            all(
+                p["excerpt"].strip() and p["excerpt"].strip() != p["passage"].strip()
+                for p in passages
+            )
+        )
+
+    def test_embedding_cache_reuses_unchanged_passages(self):
+        sources = read_table("sources.tsv")
+        passages = read_table("passages.tsv")
+        subset = passages[:5]
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp) / "embeddings.npz"
+            with patch.object(
+                self.index.encoder,
+                "passage_embed",
+                wraps=self.index.encoder.passage_embed,
+            ) as embed:
+                TrailIndex(
+                    sources=sources,
+                    passages=subset,
+                    encoder=self.index.encoder,
+                    cache_path=cache,
+                )
+                self.assertEqual(embed.call_count, 1)
+                self.assertEqual(len(embed.call_args.args[0]), 5)
+
+                TrailIndex(
+                    sources=sources,
+                    passages=subset,
+                    encoder=self.index.encoder,
+                    cache_path=cache,
+                )
+                self.assertEqual(embed.call_count, 1)
+
+                TrailIndex(
+                    sources=sources,
+                    passages=passages[:6],
+                    encoder=self.index.encoder,
+                    cache_path=cache,
+                )
+                self.assertEqual(embed.call_count, 2)
+                self.assertEqual(len(embed.call_args.args[0]), 1)
 
 
 if __name__ == "__main__":

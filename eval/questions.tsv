@@ -59,3 +59,23 @@ coverage	grandfather	What is the highest peak on Grandfather Mountain and how hi
 coverage	grayson	Is Little Pinnacle higher than Big Pinnacle?	grayson-summits	5,089|5,068	answered
 coverage	grayson	Which color blaze leads back to the visitor center on Twin Pinnacles?	grayson-return	red|visitor center	answered
 coverage	linville	Is the trail to Chimney View open today?			conditions
+expansion	jefferson	Can I camp overnight at Mount Jefferson State Natural Area?	jefferson-camping	no overnight camping|New River State Park	answered
+expansion	jefferson	Can I bring my dog inside buildings at Mount Jefferson, and how long can the leash be?	jefferson-pets	six feet|not permitted inside	answered
+expansion	hanging	How long is the Moore's Wall Loop Trail and what is at the summit?	hanging-moores-wall	4.7-mile|2,497 feet|Observation Tower	answered
+expansion	hanging	Can I bring my own kayak onto the lake at Hanging Rock, or rent a boat there?	hanging-lake	not allowed on the lake|$10 per hour	answered
+expansion	pilot	Which trails at Pilot Mountain allow horses, and where can horse trailers park?	pilot-corridor-river-trails	Corridor Trail|Yadkin Islands|Hauser Road	answered
+expansion	pilot	Do the family campsites at Pilot Mountain have RV hookups, and can I gather firewood?	pilot-camping	no RV hookups|gathering wood	answered
+expansion	grandfather	Which backcountry campsites at Grandfather Mountain prohibit campfires?	grand-campfires	Hi-Balsam|Raven's Roost|Attic Window	answered
+expansion	grandfather	Where should I store food and toiletries overnight in bear country at Grandfather Mountain?	grand-bears	bear-resistant container|10 feet|tent	answered
+expansion	smokies	How tall is Kuwohi (formerly Clingmans Dome) and how long is the walk to the observation tower?	kuwohi-tower	6,643 feet|1-mile round-trip|paved	answered
+expansion	smokies	Which trails allow bicycles in the Smokies, and can I bring a Class 3 e-bike?	smokies-bikes	Gatlinburg Trail|Oconaluftee River Trail|Deep Creek Trail|Class 1 and Class 2	answered
+expansion	shenandoah	Where can I enter Skyline Drive in a car and what is the speed limit?	skyline-drive	Front Royal|Thornton Gap|Swift Run Gap|Rockfish Gap|35 mph	answered
+expansion	shenandoah	Can I ride a mountain bike on Shenandoah hiking trails or unpaved fire roads?	shen-bikes	prohibited|Rapidan Fire Road|single file	answered
+expansion	linville	What is the group size limit and maximum stay for camping in Linville Gorge Wilderness?	lin-limits	10 people|3 consecutive days|2 nights	answered
+expansion	linville	Can I ride a bicycle or fly a drone in Linville Gorge Wilderness?	lin-bikes-drones-pets	bicycles|drones|prohibited	answered
+expansion	grayson	Which route from Grayson Highlands leads to the summit of Mount Rogers, and how long is it?	grayson-mt-rogers	Appalachian Spur Trail|Appalachian Trail|11-mile	answered
+expansion	grayson	Are pets allowed inside yurts or park buildings at Grayson Highlands, and how long can a leash be?	grayson-pets	6 feet|not allowed|yurts	answered
+expansion	smokies	Is Kuwohi Road open today?			conditions
+expansion	hanging	Is the swimming lake at Hanging Rock open this weekend?			conditions
+expansion	pilot	What is the exact price of a Pilot Mountain family campsite?			unsupported
+expansion	jefferson	Does Mount Jefferson rent electric mountain bikes?			unsupported

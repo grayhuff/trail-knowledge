@@ -12,7 +12,9 @@ class SourceRefreshTests(unittest.TestCase):
         passages = read_table("passages.tsv")
         current = {
             "sources.tsv": sources,
-            "passages.tsv": [p for p in passages if p["source"] != "smokies-cades"],
+            "passages.tsv": [
+                p for p in passages if "cades cove" not in p["passage"].lower()
+            ],
         }
         question = "How long does it take to drive the Cades Cove loop?"
         with patch("catalog.read_table", side_effect=current.__getitem__):
@@ -57,3 +59,35 @@ class SourceRefreshTests(unittest.TestCase):
             self.assertFalse(app.exception)
             answer = app.session_state["history"]["hanging"][-1][1]
             self.assertEqual(answer.citations[0]["id"], "lower-cascades-lot")
+
+    def test_source_inspection_and_current_notices_flows(self):
+        app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=90).run()
+        app.selectbox[0].select("hanging").run()
+        app.chat_input[0].set_value(
+            "How long is the Moore's Wall Loop Trail and what is at the summit?"
+        ).run()
+        self.assertFalse(app.exception)
+        answer = app.session_state["history"]["hanging"][-1][1]
+        self.assertEqual(answer.status, "answered")
+        self.assertEqual(answer.citations[0]["id"], "hanging-moores-wall")
+        inspect = next(
+            e for e in app.expander if e.label == "Inspect source passage"
+        )
+        captions = [c.value for c in inspect.caption]
+        self.assertIn("Publisher excerpt", captions)
+        self.assertIn("Indexed field note", captions)
+        self.assertTrue(
+            any(answer.citations[0]["excerpt"] in m.value for m in inspect.markdown)
+        )
+
+        app.chat_input[0].set_value("Is Kuwohi Road open today?").run()
+        self.assertFalse(app.exception)
+        live = app.session_state["history"]["hanging"][-1][1]
+        self.assertEqual(live.status, "conditions")
+        self.assertTrue(
+            any(
+                "Official information" in m.value
+                and read_parks()[live.park]["conditions"] in m.value
+                for m in app.markdown
+            )
+        )

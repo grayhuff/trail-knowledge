@@ -2,6 +2,7 @@ import base64
 import html
 import importlib.util
 import os
+from collections import defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -76,17 +77,31 @@ SUGGESTIONS = {
 
 
 @st.cache_resource(show_spinner=False, max_entries=1)
+def get_encoder():
+    import engine
+
+    path = os.getenv("TRAIL_ENCODER_DIR")
+    if not path:
+        ensure_models()
+        path = ROOT / "models/encoder"
+    return engine.load_encoder(path)
+
+
+@st.cache_resource(show_spinner=False, max_entries=1)
 def get_index(sources, passages, parks, engine_revision):
     # Community Cloud can rerun this script while retaining imported modules.
     # Reload the retrieval code when a new index is built for this release.
     import engine
 
     index_class = importlib.reload(engine).TrailIndex
-    path = os.getenv("TRAIL_ENCODER_DIR")
-    if not path:
-        ensure_models()
-        path = ROOT / "models/encoder"
-    return index_class(model_dir=path, sources=sources, passages=passages, parks=parks)
+    return index_class(
+        encoder=get_encoder(), sources=sources, passages=passages, parks=parks
+    )
+
+
+@st.cache_data(show_spinner=False)
+def load_photo_data(filename):
+    return base64.b64encode((ROOT / "assets" / filename).read_bytes()).decode()
 
 
 @st.cache_resource
@@ -151,7 +166,7 @@ with st.sidebar:
                 )
 
 photo = area["photo"]
-image_data = base64.b64encode((ROOT / "assets" / photo["file"]).read_bytes()).decode()
+image_data = load_photo_data(photo["file"])
 st.markdown(
     f"""<div class="trail-banner"><div><h1>Trail Knowledge</h1>
 <p>Find a hike, plan where to park, and check fees and trail rules in the southern Appalachians.</p></div>
@@ -267,13 +282,15 @@ with visit:
 with sources:
     st.markdown('<h2 class="area-heading">Source library</h2>', unsafe_allow_html=True)
     selection = [p for p in PAGES if p["park"] == park]
+    passages_by_source = defaultdict(list)
+    for c in PASSAGES:
+        passages_by_source[c["source"]].append(c)
     st.caption(f"{area['name']} · {len(selection)} sources")
     for p in selection:
         with st.expander(p["title"]):
-            for c in PASSAGES:
-                if c["source"] == p["id"]:
-                    st.write(f"**{c['heading']}**")
-                    st.markdown(c["passage"].replace("$", r"\$"))
+            for c in passages_by_source[p["id"]]:
+                st.write(f"**{c['heading']}**")
+                st.markdown(c["passage"].replace("$", r"\$"))
             st.markdown(f"[Read the official source]({p['url']})")
             st.caption(
                 f"Reviewed {p['reviewed']}"

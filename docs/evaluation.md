@@ -40,3 +40,11 @@ All 49 original questions still produced the expected final outcome in the publi
 The optional local Qwen writer cited the expected passage on all ten new questions. It passed nine literal fact checks. It correctly identified Little Pinnacle as higher and omitted the two elevations the benchmark also looks for.
 
 Run `python evaluate.py --split coverage` to reproduce the expansion check.
+
+## Eight-area expansion
+
+Adding 42 reviewed passages across 23 new official sources (69 sources and 119 passages total) brought the thinner state parks and wilderness areas closer to parity while preserving all earlier splits. The `expansion` split adds 16 answerable questions across all eight areas plus 4 live-conditions and unsupported checks.
+
+Both vector and hybrid search scored 16/16 on hit@1, hit@3, and expected facts, and 4/4 on referrals and abstentions. All 12 `dev`, 37 `test`, and 11 `coverage` cases kept their prior outcomes (including 25/25 supported answers and 12/12 referrals/abstentions on `test`).
+
+Run `python evaluate.py --split expansion` to reproduce these checks.
