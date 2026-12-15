@@ -10,6 +10,7 @@ import requests
 import streamlit as st
 
 from catalog import ROOT, read_parks, read_table
+from notices import fetch_park_notices, supports_live_notices
 from scripts.setup_models import ensure_models
 
 st.set_page_config(
@@ -49,29 +50,51 @@ PASSAGES = read_table("passages.tsv")
 SUGGESTIONS = {
     "smokies": [
         "Which trails can I hike with my dog?",
-        "How long does it take to drive the Cades Cove loop?",
+        "How tall is Kuwohi (formerly Clingmans Dome) and how long is the walk?",
     ],
     "shenandoah": [
         "Do I need a ticket for Old Rag in July?",
-        "What do the trail blaze colors mean?",
+        "How should I store food and toiletries in bear country?",
     ],
     "linville": [
-        "Do I need a permit to camp on a Saturday in June?",
-        "Can I swim at Linville Falls?",
+        "What is the group size limit and stay limit for camping?",
+        "Can I ride a bicycle or fly a drone in the wilderness?",
     ],
     "grandfather": [
-        "How long is the Daniel Boone Scout Trail?",
+        "Which backcountry campsites prohibit campfires?",
         "Which peak is the highest on Grandfather Mountain?",
     ],
-    "jefferson": ["Where do I park?", "Which hikes are featured here?"],
+    "jefferson": [
+        "Can I camp overnight at Mount Jefferson?",
+        "Which hikes are featured here?",
+    ],
     "hanging": [
-        "What are the most popular trails?",
+        "How long is the Moore's Wall Loop Trail and what is at the summit?",
         "Where do I park for Lower Cascades?",
     ],
-    "pilot": ["Where do I park?", "How long is the Pilot Knob Trail?"],
+    "pilot": [
+        "What permits are required for rock climbing?",
+        "Which trails allow horses?",
+    ],
     "grayson": [
+        "How long is the hike to Mount Rogers from Grayson Highlands?",
         "Can I sleep in my car in the backpacker lot?",
-        "Which is higher, Little Pinnacle or Big Pinnacle?",
+    ],
+    "newriver": [
+        "Where is hunting allowed or prohibited?",
+        "Can I bring my dog on trails and inside visitor centers?",
+    ],
+    "shining": [
+        "Do I need a bear canister to camp overnight, or can I hang a bear bag?",
+        "Are campfires allowed in Shining Rock Wilderness?",
+    ],
+    "mitchell": [
+        "Can I park overnight to backpack in Pisgah National Forest?",
+        "What is the camping season for the walk-in sites?",
+    ],
+    "stone": [
+        "What permits are required to rock climb at Stone Mountain?",
+        "Do hike-in backpack sites allow after-hours access like the family campground?",
     ],
 }
 
@@ -123,6 +146,11 @@ def get_alerts(code):
     return datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC"), r.json()["data"]
 
 
+@st.cache_data(ttl=300, show_spinner=False)
+def get_live_notices(park_key, area_data):
+    return fetch_park_notices(area_data)
+
+
 with st.sidebar:
     st.header("Field guide")
     park = st.selectbox("Hiking area", PARKS, format_func=lambda k: PARKS[k]["name"])
@@ -151,7 +179,8 @@ with st.sidebar:
     if area.get("nps") and os.getenv("NPS_API_KEY"):
         if st.button("Load NPS alerts"):
             try:
-                when, alerts = get_alerts(area["nps"])
+                with st.spinner("Checking NPS alerts…"):
+                    when, alerts = get_alerts(area["nps"])
                 st.caption(f"Fetched {when}")
                 if not alerts:
                     st.write(
@@ -163,6 +192,25 @@ with st.sidebar:
             except (requests.RequestException, ValueError, KeyError):
                 st.warning(
                     "The NPS feed is unavailable. Use the official notices link above."
+                )
+    elif supports_live_notices(area):
+        if st.button("Load live notices"):
+            try:
+                with st.spinner("Checking official notices…"):
+                    when, alerts = get_live_notices(park, area)
+                st.caption(f"Fetched {when}")
+                if not alerts:
+                    st.write(
+                        "No active alert banners were parsed. Check official park notices for full conditions."
+                    )
+                for alert in alerts:
+                    if alert["title"]:
+                        st.text(alert["title"])
+                    if alert["description"]:
+                        st.caption(alert["description"])
+            except (requests.RequestException, ValueError):
+                st.warning(
+                    "Live notices are unavailable right now. Use the official notices link above."
                 )
 
 photo = area["photo"]
@@ -215,6 +263,11 @@ def show_turn(turn):
                     "[Linville Falls · NPS trail status map]"
                     "(https://www.nps.gov/blri/planyourvisit/linville-falls-trails.htm)"
                 )
+            elif a.status == "conditions" and a.park in {"shining", "mitchell"}:
+                st.markdown(
+                    "[Blue Ridge Parkway · NPS road closures]"
+                    "(https://www.nps.gov/blri/planyourvisit/roadclosures.htm)"
+                )
 
 
 with ask:
@@ -225,8 +278,11 @@ with ask:
     suggestion = None
     if not history:
         st.caption("Start with a question or choose one below.")
-        columns = st.columns(2)
-        for j, label in enumerate(SUGGESTIONS[park]):
+        prompts = SUGGESTIONS.get(
+            park, ["Where do I park?", "What does it cost to get in?"]
+        )
+        columns = st.columns(len(prompts))
+        for j, label in enumerate(prompts):
             if columns[j].button(label, width="stretch"):
                 suggestion = label
     for turn in history:

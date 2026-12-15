@@ -79,3 +79,21 @@ expansion	smokies	Is Kuwohi Road open today?			conditions
 expansion	hanging	Is the swimming lake at Hanging Rock open this weekend?			conditions
 expansion	pilot	What is the exact price of a Pilot Mountain family campsite?			unsupported
 expansion	jefferson	Does Mount Jefferson rent electric mountain bikes?			unsupported
+tier1	newriver	Where is hunting prohibited at New River Gorge, and how far must hunters stay from campgrounds and visitor centers?	neri-hunting	National Preserve|Grandview|Camp Brookside|Sandstone Falls|Lower Gorge|500 feet	answered
+tier1	newriver	Can I use a motorized drill or camp near the cliff rim while rock climbing at New River Gorge?	neri-climbing	motorized drills|permit|100 feet|cliff top rims	answered
+tier1	newriver	Can I bring my pet dog on trails and inside visitor centers at New River Gorge, and is there water at trailheads?	neri-pets	all trails|6 feet|prohibited inside park buildings|no drinking water	answered
+tier1	newriver	Is the Endless Wall Trail open today?			conditions
+tier1	shining	Can I hang a bear bag instead of carrying a hard-sided bear canister when camping at Black Balsam or Shining Rock Wilderness?	shining-bear-canisters	08-11-07-15-01|solid, non-pliable|not compliant|Black Balsam Vicinity	answered
+tier1	shining	Are campfires allowed in Shining Rock Wilderness, and what is the maximum group size?	shining-campfires-limits	completely prohibited|Middle Prong|10 people	answered
+tier1	shining	Are trails blazed or signed inside Shining Rock Wilderness, and what navigation gear is required?	shining-navigation	neither signed nor blazed|map|compass	answered
+tier1	shining	Is Black Balsam Road off the Blue Ridge Parkway open this morning?			conditions
+tier1	mitchell	How high is Mount Mitchell, and how long is the Summit Trail to the observation platform?	mitchell-summit	6,684 feet|0.25-mile|observation platform	answered
+tier1	mitchell	What is the camping season for Mount Mitchell's walk-in campsites, and is dispersed camping allowed in the park?	mitchell-camping	May 1|October 31|no dispersed camping|6 people	answered
+tier1	mitchell	Can I leave my car overnight at Mount Mitchell State Park while backpacking in Pisgah National Forest?	mitchell-pisgah-parking	register|dashboard|gates	answered
+tier1	mitchell	Is the Blue Ridge Parkway to Mount Mitchell open today?			conditions
+tier1	stone	What climbing permits are required at Stone Mountain for individuals and organized groups?	stone-climbing-permits	individual climbing and rappelling permit|$45|Special Activity Permit	answered
+tier1	stone	Can a climber under 18 climb at Stone Mountain without a guardian's signature, and are new climbing routes allowed?	stone-climbing-rules	under 18|parent or legal guardian|new routes are prohibited	answered
+tier1	stone	Do Stone Mountain's hike-in backpack campsites allow after-hours access like the family campground?	stone-camping	no after-hours access|24-hour|Royal Camp Lane	answered
+tier1	stone	Is the waterfall section of Stone Mountain Loop Trail open this weekend?			conditions
+tier1	newriver	How much is a guided whitewater rafting trip on the New River?			unsupported
+tier1	mitchell	Can I rent snowshoes at the Mount Mitchell summit gift shop?			unsupported

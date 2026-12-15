@@ -4,7 +4,7 @@
 
 A local Appalachian trail assistant that shows the source behind an answer. Ask about a permit, a park rule, wildlife guidance or a published trail detail. Open the citation to compare the indexed field note with an excerpt from the publisher. Questions that need current conditions link to official notices.
 
-The December 14, 2026 snapshot includes 119 reviewed passages from 69 sources across eight areas. It covers Great Smoky Mountains, Shenandoah, Linville Gorge, Grandfather Mountain, Grayson Highlands, Mount Jefferson, Hanging Rock and Pilot Mountain. It runs on a CPU without an API key.
+The December 14, 2026 snapshot includes 151 reviewed passages from 94 sources across twelve areas. It covers Great Smoky Mountains, Shenandoah, Linville Gorge, Grandfather Mountain, Grayson Highlands, Mount Jefferson, Hanging Rock, Pilot Mountain, New River Gorge, Shining Rock & Black Balsam, Mount Mitchell and Stone Mountain. It runs on a CPU without an API key.
 
 [Watch the 26-second walkthrough](docs/demo.mp4)
 
@@ -57,7 +57,7 @@ python ask.py shenandoah "Do I need a ticket for Old Rag in July?" --writer
 
 ## Data and retrieval
 
-[Architecture and tradeoffs](docs/architecture.md) describes the question routing, park filter, two retrieval paths, rank fusion and optional Qwen generation. Each park links to its official notices. For the two national parks, setting the optional `NPS_API_KEY` environment variable also enables a button for fetching NPS alerts. It displays a retrieval timestamp. An empty feed does not establish that every trail is open. The sidebar was tested against a simulated alert response. A live feed requires an NPS developer key.
+[Architecture and tradeoffs](docs/architecture.md) describes the question routing, park filter, two retrieval paths, rank fusion and optional Qwen generation. Each park links to its official notices. For the three national parks (Great Smoky Mountains, Shenandoah and New River Gorge), setting the optional `NPS_API_KEY` environment variable enables a sidebar button for fetching NPS alerts with a retrieval timestamp. For North Carolina State Parks, Virginia State Parks and U.S. Forest Service areas, a **Load live notices** button parses active alert banners directly from the official agency page. An empty feed does not establish that every trail is open.
 
 The [source manifest](data/sources.tsv) records park, publisher URL, review date and publisher date where available. The [passage table](data/passages.tsv) stores the searchable notes and short publisher excerpts. The visitor map for Linville Gorge is dated 2009 and is used for trailhead directions and navigation guidance. The overnight permit entry comes from Recreation.gov.
 
@@ -73,18 +73,19 @@ During the original 22-source build the automated check matched every excerpt on
 
 ## Evaluation
 
-Use the 12 development questions to tune the app. The original 37 test cases include 25 questions with expected passages and 12 requiring a referral or abstention. The separate coverage split checks the five additional sources with ten answerable questions and one current-conditions question. Each run records passage IDs, expected facts, answers and individual misses.
+Use the 12 development questions to tune the app. The original 37 test cases include 25 questions with expected passages and 12 requiring a referral or abstention. Separate splits cover subsequent expansions (`coverage`, `expansion` and `tier1`). Each run records passage IDs, expected facts, answers and individual misses.
 
 ```sh
 python evaluate.py --split dev
 python evaluate.py --split coverage
 python evaluate.py --split expansion
+python evaluate.py --split tier1
 python evaluate.py --split test --save eval/local-results.json
 python evaluate.py --split test --writer models/qwen.gguf --save eval/local-writer-results.json
 python -m unittest discover -s tests -v
 ```
 
-See [results and failure analysis](docs/evaluation.md) for the vector-only comparison, the original held-out results and the subsequent regression pass.
+See [results and failure analysis](docs/evaluation.md) for the vector-only comparison, the original held-out results and the subsequent regression passes.
 
 ## Limits
 
@@ -106,3 +107,7 @@ The park photographs are cropped and resized for the banner. Each adapted photog
 | Mount Jefferson | [West Jefferson from Mount Jefferson · Ken Thomas](https://commons.wikimedia.org/wiki/File:Mount_Jefferson-27527-2.jpg) | Public domain |
 | Hanging Rock | [View from Hanging Rock · Myoder006](https://commons.wikimedia.org/wiki/File:View_from_Hanging_Rock.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Pilot Mountain | [Big Pinnacle · AnDrew McKenzie](https://commons.wikimedia.org/wiki/File:Big_Pinnacle_of_Pilot_Mountain.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| New River Gorge | [New River Gorge Bridge · JaGa](https://commons.wikimedia.org/wiki/File:New_River_Gorge_Bridge_straight.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Shining Rock & Black Balsam | [Shining Rock from Haywood-Jackson Overlook · Thomson200](https://commons.wikimedia.org/wiki/File:Shining_Rock_from_Haywood-Jackson_Overlook,_October_2016.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Mount Mitchell | [View southwest from Mount Mitchell · Ken Thomas](https://commons.wikimedia.org/wiki/File:Mount_Mitchell-27527.jpg) | Public domain |
+| Stone Mountain | [Stone Mountain granite dome · Chrishash1991](https://commons.wikimedia.org/wiki/File:StoneMountain3.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |

@@ -91,3 +91,25 @@ class SourceRefreshTests(unittest.TestCase):
                 for m in app.markdown
             )
         )
+
+    def test_sidebar_live_notices_and_brp_closure_link(self):
+        sample = (
+            "2026-12-15 00:45 UTC",
+            [{"title": "Falls Trail Closed", "description": "Stair work underway."}],
+        )
+        with patch("notices.fetch_park_notices", return_value=sample):
+            app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=90).run()
+            app.selectbox[0].select("stone").run()
+            btn = next(b for b in app.sidebar.button if b.label == "Load live notices")
+            btn.click().run()
+            self.assertFalse(app.exception)
+            self.assertTrue(any("Fetched 2026-12-15 00:45 UTC" in c.value for c in app.sidebar.caption))
+            self.assertTrue(any("Falls Trail Closed" in t.value for t in app.sidebar.text))
+
+            app.selectbox[0].select("shining").run()
+            app.chat_input[0].set_value("Is Black Balsam Road open today?").run()
+            self.assertFalse(app.exception)
+            self.assertEqual(app.session_state["history"]["shining"][-1][1].status, "conditions")
+            self.assertTrue(
+                any("roadclosures.htm" in m.value for m in app.markdown)
+            )

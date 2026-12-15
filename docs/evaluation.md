@@ -48,3 +48,11 @@ Adding 42 reviewed passages across 23 new official sources (69 sources and 119 p
 Both vector and hybrid search scored 16/16 on hit@1, hit@3, and expected facts, and 4/4 on referrals and abstentions. All 12 `dev`, 37 `test`, and 11 `coverage` cases kept their prior outcomes (including 25/25 supported answers and 12/12 referrals/abstentions on `test`).
 
 Run `python evaluate.py --split expansion` to reproduce these checks.
+
+## Four-area Tier 1 expansion
+
+Adding New River Gorge, Shining Rock & Black Balsam, Mount Mitchell, and Stone Mountain brought the snapshot to 12 areas, 94 sources, and 151 reviewed passages. The `tier1` split adds 12 answerable questions across the four new areas plus 4 live-conditions checks and 2 unsupported questions.
+
+Both vector and hybrid search scored 12/12 on hit@1, hit@3, and expected facts, and 5/6 on referrals and abstentions. Both modes answered the unsupported snowshoe-rental question at Mount Mitchell with the summit parking note (`mitchell-parking`) because the query overlapped on `summit`. All prior splits (`dev`, `test`, `coverage`, and `expansion`) kept their exact previous outcomes.
+
+Run `python evaluate.py --split tier1` to reproduce these checks.

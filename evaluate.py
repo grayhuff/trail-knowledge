@@ -11,7 +11,9 @@ from engine import ROOT, TrailIndex
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--split", choices=["dev", "test", "coverage", "expansion"], default="test"
+        "--split",
+        choices=["dev", "test", "coverage", "expansion", "tier1"],
+        default="test",
     )
     parser.add_argument(
         "--writer", type=Path, help="Evaluate local Qwen as well as direct evidence"

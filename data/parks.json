@@ -240,5 +240,123 @@
         "pilot-hikes"
       ]
     }
+  },
+  "newriver": {
+    "name": "New River Gorge National Park & Preserve",
+    "state": "West Virginia",
+    "authority": "National Park Service",
+    "aliases": [
+      "new river gorge national park",
+      "new river gorge",
+      "neri"
+    ],
+    "conditions": "https://www.nps.gov/neri/planyourvisit/conditions.htm",
+    "nps": "neri",
+    "photo": {
+      "file": "new-river-gorge.jpg",
+      "view": "New River Gorge Bridge",
+      "alt": "The steel arch of the New River Gorge Bridge spans autumn-colored gorge slopes above the river",
+      "credit": "JaGa",
+      "source": "https://commons.wikimedia.org/wiki/File:New_River_Gorge_Bridge_straight.jpg"
+    },
+    "visit": {
+      "Entrance fees": [
+        "neri-entry"
+      ],
+      "Parking": [
+        "neri-parking"
+      ],
+      "Featured hikes": [
+        "neri-hikes"
+      ]
+    }
+  },
+  "shining": {
+    "name": "Shining Rock Wilderness & Black Balsam",
+    "state": "North Carolina",
+    "authority": "U.S. Forest Service",
+    "aliases": [
+      "shining rock wilderness",
+      "shining rock",
+      "black balsam",
+      "black balsam knob"
+    ],
+    "conditions": "https://www.fs.usda.gov/r08/northcarolina/alerts",
+    "photo": {
+      "file": "shining-rock.jpg",
+      "view": "Shining Rock from Haywood-Jackson Overlook",
+      "alt": "Autumn-tinted ridges rise toward the forested crest of Shining Rock beneath a clear blue sky",
+      "credit": "Thomson200",
+      "source": "https://commons.wikimedia.org/wiki/File:Shining_Rock_from_Haywood-Jackson_Overlook,_October_2016.jpg"
+    },
+    "visit": {
+      "Entrance fees": [
+        "shining-entry"
+      ],
+      "Parking": [
+        "shining-parking"
+      ],
+      "Featured hikes": [
+        "shining-hikes",
+        "shining-ivestor"
+      ]
+    }
+  },
+  "mitchell": {
+    "name": "Mount Mitchell State Park",
+    "state": "North Carolina",
+    "authority": "NC State Parks",
+    "aliases": [
+      "mount mitchell state park",
+      "mount mitchell",
+      "mt mitchell"
+    ],
+    "conditions": "https://www.ncparks.gov/state-parks/mount-mitchell-state-park",
+    "photo": {
+      "file": "mount-mitchell.jpg",
+      "view": "View southwest from Mount Mitchell",
+      "alt": "Spruce-fir treetops and misty green ridges stretch southwest from Mount Mitchell",
+      "credit": "Ken Thomas",
+      "source": "https://commons.wikimedia.org/wiki/File:Mount_Mitchell-27527.jpg"
+    },
+    "visit": {
+      "Entrance fees": [
+        "mitchell-entry"
+      ],
+      "Parking": [
+        "mitchell-parking"
+      ],
+      "Featured hikes": [
+        "mitchell-hikes"
+      ]
+    }
+  },
+  "stone": {
+    "name": "Stone Mountain State Park",
+    "state": "North Carolina",
+    "authority": "NC State Parks",
+    "aliases": [
+      "stone mountain state park",
+      "stone mountain"
+    ],
+    "conditions": "https://www.ncparks.gov/state-parks/stone-mountain-state-park",
+    "photo": {
+      "file": "stone-mountain.jpg",
+      "view": "Stone Mountain granite dome",
+      "alt": "The streaked granite dome of Stone Mountain rises above dark wooded foothills under colorful sunset clouds",
+      "credit": "Chrishash1991",
+      "source": "https://commons.wikimedia.org/wiki/File:StoneMountain3.jpg"
+    },
+    "visit": {
+      "Entrance fees": [
+        "stone-entry"
+      ],
+      "Parking": [
+        "stone-parking"
+      ],
+      "Featured hikes": [
+        "stone-hikes"
+      ]
+    }
   }
 }
