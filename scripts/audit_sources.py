@@ -59,6 +59,11 @@ if __name__ == "__main__":
     parser.add_argument(
         "--cache", type=Path, help="Directory of downloaded <source-id>.raw files"
     )
+    parser.add_argument(
+        "--allow-manual",
+        action="store_true",
+        help="Report manual-check fetch errors without failing unless an excerpt drifts",
+    )
     args = parser.parse_args()
     sources, passages = rows("sources.tsv"), rows("passages.tsv")
     with ThreadPoolExecutor(max_workers=5) as pool:
@@ -68,5 +73,11 @@ if __name__ == "__main__":
             for f in group
         ]
     print(f"Checked {len(passages)} citation excerpts from {len(sources)} sources.")
-    print("\n".join(failures))
-    sys.exit(bool(failures))
+    if failures:
+        print("\n".join(failures))
+    blocking = [
+        f
+        for f in failures
+        if not (args.allow_manual and ": manual check required (" in f)
+    ]
+    sys.exit(bool(blocking))
